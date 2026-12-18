@@ -24,8 +24,10 @@ index.html + config.js             apps-script/Codigo.gs             planilha de
 ```
 
 - Qualquer pessoa abre o formulário. Para buscar alunos e salvar entrevistas, é preciso o **código de acesso da equipe**.
+- Ao digitar o **ID Fila** (por exemplo, `F0001` ou só `1`), os dados do aluno vêm da aba Fila de Ligações e aparecem sozinhos no formulário e no roteiro.
 - O código é criado dentro do Apps Script e fica guardado nas propriedades do script, junto com o ID da planilha. Nenhum dos dois fica no GitHub.
-- Sem o endereço da API em `config.js`, o formulário abre em modo de demonstração, com um aluno fictício, e não grava nada.
+- O formulário relê o `config.js` a cada visita, sem usar cópia antiga guardada pelo navegador. Sem o endereço da API, ele mostra um aviso e não deixa buscar nem gravar.
+- Para treinar sem gravar nada, abra o link com `?demo` no final: a busca mostra um aluno fictício.
 - Os blocos aparecem conforme a conversa: o bloco 7A para quem concluiu, o 7B para quem cancelou ou trancou, e os módulos de nível e de área de acordo com o aluno.
 
 ## Instalação (uma vez)
@@ -41,7 +43,7 @@ Depois da instalação, o menu **Pesquisa Qualitativa** da planilha mostra o lin
 
 ## Segurança e dados pessoais
 
-- Este repositório não contém dados de alunos. O aluno que aparece na prévia e no modo de demonstração é fictício.
+- Este repositório não contém dados de alunos. O aluno que aparece na prévia e no modo de treino é fictício.
 - O código de acesso protege a busca de alunos, que devolve nome e telefone, e a gravação de entrevistas. Compartilhe só com a equipe e troque o código quando alguém sair, rodando **trocarCodigoDeAcesso** no Apps Script.
 - Ao alterar o `Codigo.gs`, publique uma nova versão em **Implantar > Gerenciar implantações > Editar > Nova versão**. Assim a mudança entra no ar sem mudar o URL da API.
 - O formulário guarda o rascunho da entrevista e o código só no navegador de quem preenche. Em computador compartilhado, use **Sair**, no rodapé.
