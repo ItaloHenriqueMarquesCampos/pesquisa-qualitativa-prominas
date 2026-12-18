@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrevista · Pesquisa Qualitativa dos Cursos</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Formulário de entrevista da pesquisa qualitativa dos cursos, com roteiro ao lado de cada pergunta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --navy:#1B2B4B; --teal:#0E7C7B; --teal-l:#E3F3F1; --amber:#B45309; --amber-l:#FDF0E4; --purple:#5B3FA8; --ink:#1F2733; --muted:#5B6577;
+  --line:#D9DEE7; --bg:#F3F5F9; --script:#F2F8F7; --red:#B42318; --green:#1E7A46; }
+* { box-sizing: border-box; }
+html { font-family: Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); font-size: 15px; line-height: 1.45; }
+body { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.hidden { display: none !important; }
+/* barra superior */
+.top { position: sticky; top: 0; z-index: 20; background: var(--navy); color: #fff; box-shadow: 0 2px 10px rgba(16,24,40,.18); }
+.top .in { max-width: 1320px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 18px; }
+.brand { font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+.brand small { display: block; font-weight: 500; font-size: 12px; color: #A9B8D3; letter-spacing: 0; }
+.who { flex: 1; min-width: 0; background: rgba(255,255,255,.08); border-radius: 10px; padding: 7px 12px; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #DCE5F3; }
+.who b { color: #fff; }
+.timer { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.timer .t { font-size: 20px; font-weight: 700; min-width: 66px; text-align: right; }
+.btn { border: 0; border-radius: 9px; padding: 9px 16px; font-weight: 700; cursor: pointer; font-size: 14px; }
+.btn.light { background: rgba(255,255,255,.14); color: #fff; }
+.btn.light:hover { background: rgba(255,255,255,.24); }
+.btn.go { background: #2FB3AE; color: #06302F; }
+.btn.go:hover { background: #45C6C1; }
+.btn.primary { background: var(--teal); color: #fff; padding: 13px 26px; font-size: 15.5px; }
+.btn.primary:hover { background: #0B6968; }
+.btn.ghost { background: #fff; border: 1px solid var(--line); color: var(--navy); }
+.btn:disabled { opacity: .55; cursor: default; }
+/* conteúdo */
+.wrap { max-width: 1320px; margin: 0 auto; padding: 20px 24px 120px; }
+.colhead { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 2px 8px; }
+.colhead span:last-child { padding-left: 20px; color: var(--teal); }
+.banner { border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; display: flex; gap: 12px; align-items: center; font-size: 14px; }
+.banner.demo { background: #FFF7E6; border: 1px solid #F3D9A4; color: #7A4B00; }
+.banner.draft { background: #EEF3FA; border: 1px solid #C9D6EA; }
+.banner .sp { flex: 1; }
+.sec { background: #fff; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 18px; overflow: hidden; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+.sec-h { display: flex; align-items: center; gap: 12px; padding: 12px 20px; color: #fff; background: var(--navy); }
+.sec-h.purple { background: var(--purple); } .sec-h.teal { background: var(--teal); } .sec-h.amber { background: var(--amber); } .sec-h.gray { background: #4B5563; }
+.sec-h .b { font-size: 18px; font-weight: 800; min-width: 28px; }
+.sec-h .ttl { font-size: 16.5px; font-weight: 700; flex: 1; }
+.pill { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: rgba(255,255,255,.18); white-space: nowrap; }
+.sec-sub { padding: 9px 20px; background: #F6F8FB; border-bottom: 1px solid #E6EAF0; font-size: 13.5px; color: #3E4859; }
+.row { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); border-top: 1px solid #EDF0F5; }
+.sec-sub + .row, .sec-h + .row { border-top: 0; }
+.fieldcol { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+.scriptcol { background: var(--script); border-left: 1px solid #D7EAE7; padding: 14px 18px; font-size: 14px; color: #173B3A; }
+.sh { font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+.sh::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--teal); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h16v12H7l-3 3z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h16v12H7l-3 3z'/%3E%3C/svg%3E") center/contain no-repeat; }
+.say { margin: 0 0 8px; padding: 8px 11px; background: #fff; border-radius: 9px; border: 1px solid #D4E9E6; line-height: 1.5; }
+.say::before { content: "“"; color: var(--teal); font-weight: 800; }
+.say::after { content: "”"; color: var(--teal); font-weight: 800; }
+.probe { margin: 6px 0 0; font-size: 13.5px; color: #2E4D4C; }
+.probe b { color: #0B5F5E; }
+.tip { margin-top: 8px; font-size: 13px; color: #4A5A59; border-top: 1px dashed #BFDCD8; padding-top: 7px; }
+.tk { font-weight: 700; color: #0B4F4E; background: #D5EEEA; border-radius: 4px; padding: 0 2px; }
+.tk.vazio { font-weight: 600; color: var(--teal); background: transparent; border: 1px dashed var(--teal); font-size: .86em; }
+label.lb { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; color: #1B2B4B; }
+label.lb .req { color: var(--red); margin-left: 2px; }
+label.lb small { font-weight: 500; color: var(--muted); }
+input[type=text], input[type=date], input[type=number], select, textarea { width: 100%; border: 1px solid #C7D0DD; border-radius: 9px; padding: 9px 11px; background: #fff; outline: none; }
+input:focus, select:focus, textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(14,124,123,.15); }
+textarea { min-height: 74px; resize: vertical; line-height: 1.45; }
+select { appearance: auto; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span { display: inline-block; padding: 6px 12px; border: 1px solid #C7D0DD; border-radius: 99px; background: #fff; cursor: pointer; font-size: 13.5px; font-weight: 500; user-select: none; transition: background .12s, border-color .12s; }
+.chip span:hover { border-color: var(--teal); }
+.chip input:checked + span { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 700; }
+.chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(14,124,123,.25); }
+.chip input:disabled + span { opacity: .45; cursor: default; }
+.perc .chip input:checked + span.v-Positiva { background: var(--green); border-color: var(--green); }
+.perc .chip input:checked + span.v-Mista { background: #B7791F; border-color: #B7791F; }
+.perc .chip input:checked + span.v-Negativa { background: var(--red); border-color: var(--red); }
+.perc .chip input:checked + span.v-Nao { background: #6B7280; border-color: #6B7280; }
+.nota { display: flex; gap: 6px; flex-wrap: wrap; }
+.nota .chip span { width: 40px; text-align: center; padding: 7px 0; font-weight: 700; }
+.nota .chip input:checked + span.n-low { background: var(--red); border-color: var(--red); }
+.nota .chip input:checked + span.n-mid { background: #B7791F; border-color: #B7791F; }
+.nota .chip input:checked + span.n-high { background: var(--green); border-color: var(--green); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid3 { display: grid; grid-template-columns: 1.2fr 1fr .7fr; gap: 12px; }
+.idline { display: flex; gap: 8px; }
+.idline input { max-width: 170px; text-transform: uppercase; font-weight: 700; letter-spacing: .03em; }
+.card { border: 1px solid var(--line); border-radius: 11px; padding: 12px 14px; background: #FAFBFD; }
+.card .nm { font-size: 17px; font-weight: 800; color: var(--navy); }
+.kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 14px; margin-top: 8px; font-size: 13.5px; }
+.kv div span { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.kv a { color: var(--teal); font-weight: 700; text-decoration: none; }
+.alert { border-radius: 9px; padding: 9px 12px; font-size: 13.5px; }
+.alert.warn { background: #FFF5EB; border: 1px solid #F3C9A5; color: #7A3A06; }
+.alert.err { background: #FDECEC; border: 1px solid #F5B5B5; color: #8A1C1C; }
+.alert.ok { background: #E9F6EF; border: 1px solid #A8D8BD; color: #14532D; }
+.alert.info { background: #EEF3FA; border: 1px solid #C9D6EA; color: #1B2B4B; }
+.fielderr { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 8px; }
+.errmsg { color: var(--red); font-size: 12.5px; font-weight: 600; margin-top: 4px; }
+.modsel { display: flex; align-items: center; gap: 10px; font-size: 13.5px; }
+.modsel select { width: auto; min-width: 280px; }
+.code { display: inline-block; font-size: 11.5px; font-weight: 800; color: #fff; background: var(--purple); border-radius: 5px; padding: 1px 6px; margin-right: 6px; letter-spacing: .02em; }
+.empty { padding: 16px 20px; color: var(--muted); font-size: 14px; }
+.foot { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.96); border-top: 1px solid var(--line); backdrop-filter: blur(6px); z-index: 15; }
+.foot .in { max-width: 1320px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 14px; }
+.foot .msg { flex: 1; font-size: 14px; color: var(--muted); }
+.done { max-width: 760px; margin: 40px auto; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 32px; text-align: center; }
+.done h2 { margin: 6px 0 8px; color: var(--navy); }
+.done .big { font-size: 44px; }
+.spin { display: inline-block; width: 15px; height: 15px; border: 2px solid rgba(255,255,255,.5); border-top-color: #fff; border-radius: 50%; animation: s 1s linear infinite; vertical-align: -2px; margin-right: 6px; }
+@keyframes s { to { transform: rotate(360deg); } }
+.overlay { position: fixed; inset: 0; z-index: 50; background: rgba(15,23,42,.55); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.lcard { background: #fff; border-radius: 16px; padding: 28px; width: 100%; max-width: 440px; box-shadow: 0 20px 50px rgba(15,23,42,.3); }
+.lcard .lt { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+.lcard h2 { margin: 6px 0 6px; color: var(--navy); font-size: 22px; }
+.lcard p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+.lcard input { width: 100%; border: 1px solid #C7D0DD; border-radius: 9px; padding: 11px 12px; font-size: 17px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }
+.lcard .btn { width: 100%; margin-top: 4px; }
+.lcard #loginMsg .alert { margin-bottom: 10px; }
+.foot .msg { display: flex; flex-direction: column; gap: 2px; }
+#planilhaInfo { font-size: 12.5px; color: var(--muted); }
+#planilhaInfo a { color: var(--teal); font-weight: 700; text-decoration: none; }
+@media (max-width: 960px) {
+  .row, .colhead { grid-template-columns: 1fr; }
+  .colhead span:last-child { display: none; }
+  .scriptcol { border-left: 0; border-top: 1px solid #D7EAE7; order: -1; }
+  .kv { grid-template-columns: 1fr 1fr; }
+  .grid2, .grid3 { grid-template-columns: 1fr; }
+  .top .in { flex-wrap: wrap; gap: 10px; padding: 8px 14px; }
+  .brand small, #saveTop, .foot .msg { display: none; }
+  .who { order: 3; flex-basis: 100%; }
+  .wrap { padding: 14px 12px 110px; }
+  .foot .in { justify-content: flex-end; padding: 10px 14px; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="brand">Entrevista · Pesquisa Qualitativa<small>Grupo Prominas</small></div>
+  <div class="who" id="who">Nenhum aluno carregado. Digite o ID Fila abaixo.</div>
+  <div class="timer"><span class="t" id="tm">00:00</span><button class="btn light" id="tmBtn" type="button">Iniciar</button></div>
+  <button class="btn go" id="saveTop" type="button">Salvar</button>
+</div></header>
+<div class="wrap" id="wrap">
+  <div id="banners"></div>
+  <div class="colhead"><span>Respostas</span><span>Roteiro · como perguntar</span></div>
+  <main id="app"><div class="sec"><div class="empty">Carregando o formulário…</div></div></main>
+</div>
+<footer class="foot" id="foot"><div class="in">
+  <div class="msg"><span id="footMsg">As respostas vão para a aba Registro de Entrevistas da planilha de coleta.</span><span id="planilhaInfo"></span></div>
+  <button class="btn ghost" id="clearBtn" type="button">Limpar</button>
+  <button class="btn primary" id="saveBtn" type="button">Salvar entrevista na planilha</button>
+</div></footer>
+<div class="overlay hidden" id="login"><div class="lcard">
+  <div class="lt">Pesquisa Qualitativa dos Cursos</div>
+  <h2>Código de acesso da equipe</h2>
+  <p>Digite o código enviado pela coordenação da pesquisa. Ele fica salvo neste navegador.</p>
+  <form id="loginForm" autocomplete="on"><input type="text" name="username" value="equipe-pesquisa" autocomplete="username" hidden>
+  <input type="password" id="codigoInput" autocomplete="current-password" spellcheck="false" placeholder="XXXX-XXXX-XXXX">
+  <div id="loginMsg"></div>
+  <button class="btn primary" id="entrarBtn" type="submit">Entrar</button></form>
+</div></div>
+<script src="config.js"></script>
+<script>
+const CFG = {"sections":[{"id":"ident","badge":"","title":"Identificação do aluno","tempo":"antes de ligar","tone":"navy","special":"ident","rows":[{"fields":[],"say":[],"probe":[],"tip":"Digite o ID Fila e clique em Buscar: os dados do aluno aparecem aqui e entram no roteiro ao lado. Confira o fuso do aluno e, quando ele atender, clique em Iniciar, no topo, para cronometrar a conversa.","head":"Antes de ligar"}]},{"id":"b1","badge":"1","title":"Abertura e consentimento","tempo":"1 min","tone":"navy","rows":[{"fields":[{"name":"Consentimento","type":"chips","label":"1.3 O aluno aceitou participar?","list":"Sim ou Não","required":true}],"say":["Bom dia! Por favor, eu falo com {{nome}}?","{{primeiro}}, tudo bem? Aqui é a {{eu}}, do Grupo Prominas, em nome {{dacert}}, onde você fez {{ocurso}}. Estamos ouvindo alguns alunos para melhorar os cursos. Não é venda e leva uns 15 minutos. Você pode falar agora?","Sua participação é voluntária, você pode pular qualquer pergunta e as opiniões aparecem sem o seu nome. Podemos começar?"],"probe":[],"tip":"Agora não: combine dia e horário e anote na Fila. Outra pessoa atendeu: pergunte o melhor horário, sem dizer o motivo da ligação.","head":null}]},{"id":"b2","badge":"2","title":"Confirmação do curso e da situação","tempo":"1 min","tone":"navy","show":"consent","rows":[{"fields":[{"name":"Situação confirmada","type":"chips","label":"2.1 Situação do aluno","list":"Situação confirmada","required":true}],"say":["Aqui consta que você concluiu {{ocurso}} em {{mesano}}. Está correto?"],"probe":[],"tip":"Cancelou ou trancou: marque aqui e o formulário mostra o Bloco 7B. Não reconhece: pergunte se fez outro curso conosco.","head":null},{"fields":[{"name":"Ocupação atual","type":"text","label":"2.2 Ocupação atual"}],"say":["E hoje, você trabalha com o quê?"],"probe":[],"tip":"Resposta curta, só para contexto.","head":null}]},{"id":"b3","badge":"3","title":"Escolha e expectativa","tempo":"2 min","tone":"navy","show":"interview","rows":[{"fields":[{"name":"3.1 Motivação (relato)","type":"textarea","label":"3.1 Motivação para o curso"},{"name":"3.1 Motivação (categoria)","type":"select","label":"Categoria","list":"Motivação (categoria)"}],"say":["O que te levou a fazer esse curso naquele momento?"],"probe":["Você tinha algum objetivo específico?"],"tip":"","head":null},{"fields":[{"name":"3.2 Escolha da instituição (relato)","type":"textarea","label":"3.2 Por que escolheu a instituição"},{"name":"3.2 Escolha da instituição (categoria)","type":"select","label":"Fator principal","list":"Escolha da instituição"}],"say":["E por que você escolheu estudar com {{acert}}? Chegou a considerar outras instituições?"],"probe":["O que pesou mais na decisão?"],"tip":"","head":null},{"fields":[{"name":"3.3 Como conheceu","type":"select","label":"3.3 Como conheceu a instituição","list":"Como conheceu"}],"say":["Como você conheceu a instituição?"],"probe":[],"tip":"","head":null},{"fields":[{"name":"3.4 Expectativa atendida?","type":"chips","label":"3.4 Expectativa atendida?","list":"Expectativa atendida"},{"name":"3.4 Expectativa (relato)","type":"textarea","label":"O que esperava e o que foi diferente"}],"say":["O que você esperava do curso antes de começar? Essa expectativa foi atendida?"],"probe":["Teve algo diferente do que te explicaram na matrícula?"],"tip":"","head":null}]},{"id":"b4","badge":"4","title":"Experiência do curso","tempo":"4 min","tone":"navy","show":"interview","sub":"Percepção: Positiva = elogios sem crítica relevante · Mista = elogios e críticas · Negativa = predominam críticas.","rows":[{"fields":[{"name":"4.1 Conteúdo e materiais (relato)","type":"textarea","label":"4.1 Conteúdo e materiais"},{"name":"4.1 Percepção","type":"perc","label":"Percepção","list":"Percepção"}],"say":["O que você achou do conteúdo e dos materiais? Estavam atualizados e ligados à prática da sua área?"],"probe":["Teve alguma disciplina que marcou, para o bem ou para o mal?","Faltou algum tema?"],"tip":"No caminho B (cancelou ou trancou), pergunte sobre o período em que a pessoa estudou.","head":null},{"fields":[{"name":"4.2 Plataforma (relato)","type":"textarea","label":"4.2 Plataforma de estudos"},{"name":"4.2 Percepção","type":"perc","label":"Percepção","list":"Percepção"}],"say":["E a plataforma de estudos: como foi acessar, assistir às aulas e fazer as atividades?"],"probe":["Você estudava mais pelo computador ou pelo celular? Teve algum problema técnico?"],"tip":"","head":null},{"fields":[{"name":"4.3 Tutoria e professores (relato)","type":"textarea","label":"4.3 Tutoria e professores"},{"name":"4.3 Percepção","type":"perc","label":"Percepção","list":"Percepção"}],"say":["Quando você teve dúvidas sobre o conteúdo, como foi o apoio dos tutores ou professores?"],"probe":["Quanto tempo levavam para responder?"],"tip":"","head":null},{"fields":[{"name":"4.4 Avaliações (relato)","type":"textarea","label":"4.4 Avaliações"},{"name":"4.4 Percepção","type":"perc","label":"Percepção","list":"Percepção"}],"say":["O que você achou das provas e atividades? Estavam de acordo com o que foi ensinado?"],"probe":["As regras e os prazos eram claros?"],"tip":"","head":null},{"fields":[{"name":"4.5 Prazos e rotina (relato)","type":"textarea","label":"4.5 Prazos e rotina"},{"name":"4.5 Percepção","type":"perc","label":"Percepção","list":"Percepção"}],"say":["Como foi conciliar o curso com a sua rotina? O prazo para concluir foi adequado?"],"probe":[],"tip":"","head":null},{"fields":[{"name":"4.6 Atendimento e documentos (relato)","type":"textarea","label":"4.6 Atendimento e documentos"},{"name":"4.6 Percepção","type":"perc","label":"Percepção","list":"Percepção"}],"say":["E quando você precisou de algo fora das aulas, como secretaria, financeiro ou suporte, como foi o atendimento? E para receber o certificado ou diploma?"],"probe":["Quanto tempo levou? Resolveram na primeira vez?"],"tip":"","head":null}]},{"id":"b5","badge":"5","title":"Módulo do nível","tempo":"2 min","tone":"purple","show":"interview","special":"mod5","sub":"Use 2 ou 3 perguntas e pule o que o aluno já respondeu. O módulo é escolhido pelo nível do aluno; dá para trocar."},{"id":"b6","badge":"6","title":"Módulo da área","tempo":"1 a 2 min","tone":"purple","show":"interview","special":"mod6","sub":"Use 1 ou 2 perguntas. O módulo é escolhido pela área do aluno; dá para trocar."},{"id":"b7A","badge":"7A","title":"Resultado e valor","tempo":"2 min","tone":"teal","show":"pathA","sub":"Para quem concluiu.","rows":[{"fields":[{"name":"7A.1 Resultado concreto","type":"multichips","label":"7A.1 Resultado concreto (pode marcar mais de um)","list":"Resultado concreto"},{"name":"7A.1 Resultado (relato)","type":"textarea","label":"O que mudou e quanto tempo depois"}],"say":["Depois que você concluiu, o curso trouxe algum resultado concreto para você? O que mudou?"],"probe":["Quanto tempo depois de concluir?"],"tip":"","head":null},{"fields":[{"name":"7A.2 Documento aceito?","type":"chips","label":"7A.2 Certificado ou diploma aceito?","list":"Documento aceito"}],"say":["Você já precisou apresentar o certificado ou o diploma em algum lugar, como empresa, prefeitura, concurso ou conselho profissional? Foi aceito sem problemas?"],"probe":[],"tip":"","head":null},{"fields":[{"name":"7A.3 Valeu o investimento?","type":"chips","label":"7A.3 Valeu o investimento?","list":"Valeu o investimento"},{"name":"7A.3 Investimento (relato)","type":"textarea","label":"Por quê"}],"say":["Pensando no tempo e no dinheiro que você investiu, valeu a pena? Por quê?"],"probe":[],"tip":"","head":null}]},{"id":"b7B","badge":"7B","title":"Cancelamento ou trancamento","tempo":"3 min","tone":"amber","show":"pathB","sub":"Para quem cancelou ou trancou.","rows":[{"fields":[{"name":"7B.1 Momento da saída","type":"chips","label":"7B.1 Quando saiu","list":"Momento da saída"},{"name":"7B.1 Motivo principal","type":"select","label":"Motivo principal","list":"Motivo do cancelamento"},{"name":"7B.1 Decisão de sair (relato)","type":"textarea","label":"Como foi a decisão"}],"say":["Você pode me contar como foi a decisão de sair do curso?"],"probe":["Foi no início, no meio ou perto do fim?","Qual foi o principal motivo? Teve mais algum?"],"tip":"Tom acolhedor: não questione a decisão. Pendência financeira ou de documentos? Não negocie: registre em “Pendência a encaminhar”.","head":null},{"fields":[{"name":"7B.2 Falou com a instituição antes?","type":"chips","label":"7B.2 Falou com a instituição antes de sair?","list":"Falou com a instituição"}],"say":["Antes de cancelar, você chegou a falar com alguém da instituição? Como foi esse contato?"],"probe":[],"tip":"","head":null},{"fields":[{"name":"7B.3 O que teria evitado","type":"textarea","label":"7B.3 O que teria evitado a saída"}],"say":["O que poderia ter sido feito para você continuar?"],"probe":[],"tip":"","head":null},{"fields":[{"name":"7B.4 Voltaria a estudar conosco?","type":"chips","label":"7B.4 Voltaria a estudar conosco?","list":"Voltaria a estudar"}],"say":["Hoje, você voltaria a estudar com a gente? Em que condições?"],"probe":[],"tip":"","head":null}]},{"id":"b8","badge":"8","title":"Fechamento","tempo":"2 min","tone":"navy","show":"interview","rows":[{"fields":[{"name":"8.1 Mudaria uma coisa","type":"textarea","label":"8.1 Uma coisa para mudar"}],"say":["Se você pudesse mudar uma única coisa no curso ou na instituição, o que seria?"],"probe":[],"tip":"","head":null},{"fields":[{"name":"8.2 O que mais gostou","type":"textarea","label":"8.2 O que mais gostou"}],"say":["E o que você mais gostou, aquilo que a gente não pode mudar de jeito nenhum?"],"probe":[],"tip":"","head":null},{"fields":[{"name":"8.3 Nota de recomendação (0 a 10)","type":"nota","label":"8.3 Nota de recomendação (0 a 10)"},{"name":"8.3 Motivo da nota","type":"textarea","label":"Motivo da nota"}],"say":["De 0 a 10, o quanto você recomendaria {{acert}} para um amigo ou colega? O que te leva a dar essa nota?"],"probe":[],"tip":"","head":null},{"fields":[{"name":"8.4 Pretende outro curso?","type":"chips","label":"8.4 Pretende fazer outro curso?","list":"Pretende outro curso"},{"name":"8.4 Área ou tema de interesse","type":"text","label":"Área ou tema de interesse"}],"say":["Você pretende fazer outro curso nos próximos meses? De qual área ou tema?"],"probe":[],"tip":"","head":null},{"fields":[{"name":"8.5 Autoriza contato comercial?","type":"chips","label":"8.5 Autoriza contato da equipe de atendimento?","list":"Sim ou Não"}],"say":["Você autoriza que a nossa equipe de atendimento entre em contato para apresentar opções de cursos?"],"probe":[],"tip":"Só pergunte se o aluno mostrou interesse. Sem um “sim” claro, marque Não.","head":null},{"fields":[{"name":"8.6 Comentário final","type":"textarea","label":"8.6 Comentário final"}],"say":["Tem mais alguma coisa que você gostaria de falar e que eu não perguntei?"],"probe":[],"tip":"","head":null},{"fields":[],"say":["{{primeiro}}, muito obrigada pelo seu tempo! O que você contou vai ajudar a melhorar os cursos para os próximos alunos. Tenha um ótimo dia!"],"probe":[],"tip":"Se houve pendência: “Registrei a questão e vou encaminhar ao setor responsável.” Não prometa prazo nem solução.","head":"8.7 Encerramento"}]},{"id":"analise","badge":"✓","title":"Análise · depois da ligação","tempo":"até 10 min","tone":"gray","sub":"Complete enquanto a conversa está fresca.","rows":[{"fields":[{"name":"Citação marcante","type":"textarea","label":"Citação marcante"}],"say":[],"probe":[],"tip":"Uma frase do aluno, entre aspas, que resuma a opinião dele. Ela pode virar citação no relatório (sem o nome).","head":"Como preencher"},{"fields":[{"name":"Tema principal","type":"select","label":"Tema principal","list":"Temas"},{"name":"Temas secundários","type":"multichips","label":"Temas secundários (até 4)","list":"Temas","max":4}],"say":[],"probe":[],"tip":"Tema principal: o assunto que mais apareceu na conversa. Secundários: até 4 outros assuntos citados.","head":"Como preencher"},{"fields":[{"name":"Sentimento geral","type":"chips","label":"Sentimento geral da conversa","list":"Sentimento geral"}],"say":[],"probe":[],"tip":"A impressão da conversa inteira, não só da nota 8.3.","head":"Como preencher"},{"fields":[{"name":"Encaminhar para","type":"select","label":"Pendência a encaminhar","list":"Encaminhar para"},{"name":"Descrição da pendência","type":"textarea","label":"Descrição da pendência","showIf":"pendencia"},{"name":"Status da pendência","type":"select","label":"Status da pendência","list":"Status da pendência","showIf":"pendencia"}],"say":[],"probe":[],"tip":"Use para um problema real do aluno, como diploma atrasado, cobrança ou documento. Descreva o que ele precisa, sem dados sensíveis.","head":"Como preencher"},{"fields":[{"name":"Observações","type":"textarea","label":"Observações"}],"say":[],"probe":[],"tip":"Qualquer informação útil que não coube nos campos acima.","head":"Como preencher"}]}],"lists":{"Situação confirmada":["Concluiu","Concluiu e está em outro curso","Cancelou","Trancou","Não reconhece o curso"],"Motivação (categoria)":["Exigência do emprego ou cargo","Plano de carreira ou progressão","Concurso ou processo seletivo","Atualização profissional","Mudança de área","Habilitação para lecionar","Adaptação, dependência ou aproveitamento","Realização pessoal","Outro"],"Escolha da instituição":["Preço ou condições de pagamento","Flexibilidade do EAD","Rapidez para concluir","Credibilidade e reconhecimento MEC","Indicação de conhecido","Já era aluno","Variedade de cursos","Atendimento do consultor","Publicidade","Outro"],"Como conheceu":["Indicação de conhecido","Instagram ou Facebook","Google ou site","YouTube ou TikTok","WhatsApp ou consultor","Já era aluno","Empresa, prefeitura ou parceria","Outro"],"Expectativa atendida":["Superou","Atendeu","Atendeu em parte","Não atendeu"],"Percepção":["Positiva","Mista","Negativa","Não comentou"],"Resultado concreto":["Novo emprego","Promoção ou novo cargo","Aumento de renda","Progressão ou pontos no plano de carreira","Aprovação ou pontos em concurso","Habilitação para nova área ou disciplina","Mais segurança no trabalho","Negócio próprio ou autônomo","Ainda não teve resultado"],"Documento aceito":["Sim, sem problemas","Sim, com dificuldade","Não foi aceito","Ainda não usou","Ainda não recebeu"],"Valeu o investimento":["Sim","Em parte","Não"],"Momento da saída":["Início (primeiro terço)","Meio","Reta final","Não lembra"],"Motivo do cancelamento":["Financeiro","Falta de tempo","Conteúdo abaixo do esperado","Dificuldade com a plataforma","Atendimento ou suporte","Diferente do prometido na matrícula","Saúde ou motivo pessoal","Mudança de objetivo","Foi para outra instituição","Outro"],"Falou com a instituição":["Sim, e foi bem atendido","Sim, mas não resolveu","Não"],"Voltaria a estudar":["Sim","Talvez","Não"],"Pretende outro curso":["Sim, conosco","Sim, em outra instituição","Talvez","Não"],"Sim ou Não":["Sim","Não"],"Temas":["Motivação e escolha","Promessa e expectativa","Conteúdo e material","Plataforma de estudos","Tutoria e professores","Avaliações","Prazos e flexibilidade","Estágio, TCC e práticas","Polo e atividades presenciais","Atendimento e suporte","Financeiro","Certificado, diploma e documentos","Reconhecimento externo","Resultado na carreira","Cancelamento e permanência","Novos cursos e interesses","Outros"],"Sentimento geral":["Muito positivo","Positivo","Neutro","Negativo","Muito negativo"],"Encaminhar para":["Não há pendência","Secretaria e documentos","Financeiro","Certificado ou diploma","Suporte da plataforma","Coordenação acadêmica","Ouvidoria"],"Status da pendência":["Aberta","Encaminhada","Resolvida"],"Resultado da tentativa":["Entrevista realizada","Agendou retorno","Recusou","Não atendeu","Caixa postal","Ocupado ou desligou","Número inválido","Outra pessoa atendeu","Pediu para não ser contatado"],"Status final":["Pendente","Em tentativa","Retorno agendado","Entrevista realizada","Recusou","Sem contato (3 tentativas)","Número inválido","Não contatar","Dado incorreto"],"Entrevistadoras":["Nome da entrevistadora"]},"modules":{"nivel":[{"sigla":"POS","nome":"Pós-Graduação","perguntas":[{"cod":"POS-1","curta":"Aplicou algo no trabalho? Exemplo.","q":"Você já conseguiu aplicar no trabalho algo que aprendeu na pós? Pode me contar um exemplo?","s":"Se ainda não aplicou: o que impediu?"},{"cod":"POS-2","curta":"Profundidade adequada para uma especialização?","q":"O nível de profundidade foi o que você esperava de uma especialização? Alguma parte pareceu básica ou avançada demais?","s":"Peça o nome da disciplina."},{"cod":"POS-3","curta":"Carga horária e prazo adequados?","q":"A carga horária e o tempo para concluir foram adequados? Você concluiu no prazo que planejava?","s":"O que atrasou ou adiantou?"},{"cod":"POS-4","curta":"Trabalho final e orientação (se houve).","q":"Teve trabalho de conclusão ou atividade final? Como foi a orientação?","s":"Só se houve trabalho final."}]},{"sigla":"GRA","nome":"Graduação","perguntas":[{"cod":"GRA-1","curta":"Polo e atividades presenciais.","q":"Você usou o polo ou teve atividades presenciais, como provas, aulas práticas ou laboratório? Como foi a estrutura e a organização?","s":"Distância até o polo, agendamento de provas."},{"cod":"GRA-2","curta":"Estágio: apoio para o local e os documentos.","q":"Como foi o estágio supervisionado? Você teve apoio para encontrar o local e para a documentação?","s":"Tempo de resposta da coordenação de estágio."},{"cod":"GRA-3","curta":"TCC: orientação e entrega.","q":"E o TCC: como foi a orientação e o processo de entrega ou apresentação?","s":"Clareza das regras e dos prazos."},{"cod":"GRA-4","curta":"Preparado(a) para a profissão? O que faltou?","q":"Hoje você se sente preparado(a) para atuar na profissão? O que mais ajudou e o que faltou?","s":"Peça um exemplo de situação do trabalho."},{"cod":"GRA-5","curta":"Colação, diploma e registro no conselho.","q":"Como foi a colação de grau, a emissão do diploma e, se for o caso, o registro no conselho profissional (CREA, CRC, CREF, CRF e outros)?","s":"Prazo e dificuldades com documentos."}]},{"sigla":"SEG","nome":"Segunda Graduação","perguntas":[{"cod":"SEG-1","curta":"Primeira formação e por que a segunda graduação.","q":"Qual é a sua primeira formação? Por que você buscou uma segunda graduação?","s":"Lecionar outra disciplina, concurso, ampliar aulas, mudar de área."},{"cod":"SEG-2","curta":"Aproveitamento claro? Duração esperada?","q":"O aproveitamento do que você já tinha estudado ficou claro desde a matrícula? A duração foi a que você esperava?","s":"Algo mudou no meio do caminho?"},{"cod":"SEG-3","curta":"Estágio ou prática docente.","q":"Como foi o estágio ou a prática docente? Você conseguiu conciliar com o trabalho?","s":"Apoio da instituição com a escola de estágio."},{"cod":"SEG-4","curta":"Usou o novo diploma? Foi aceito?","q":"Você já usou o novo diploma, em designação, contratação, concurso, ampliação de carga horária ou registro no CREF? Foi aceito sem problemas?","s":"Onde houve dificuldade?"},{"cod":"SEG-5","curta":"Comparação com a primeira graduação.","q":"Comparando com a sua primeira graduação, o que foi melhor e o que foi pior?","s":"Peça exemplos."}]},{"sigla":"ISO","nome":"Disciplinas Isoladas","perguntas":[{"cod":"ISO-1","curta":"Para que precisava da disciplina.","q":"Para que você precisava dessa disciplina?","s":"Adaptação curricular, dependência, completar carga horária, aproveitamento em outra faculdade, atualização."},{"cod":"ISO-2","curta":"Conseguiu usar? Documentação aceita?","q":"Você conseguiu usar a disciplina para esse objetivo? A documentação, como declaração, histórico e plano de ensino, saiu no prazo e foi aceita?","s":"Onde apresentou e o que pediram."},{"cod":"ISO-3","curta":"O formato funcionou? O que facilitaria?","q":"O formato, com prazo, avaliações e material, funcionou bem para uma disciplina avulsa? O que facilitaria?","s":""},{"cod":"ISO-4","curta":"Faria um curso completo conosco?","q":"Depois dessa experiência, você pensaria em fazer um curso completo conosco? Por quê?","s":"Qual curso?"}]}],"area":[{"sigla":"EDU","nome":"Educação","perguntas":[{"cod":"EDU-1","curta":"Ferramentas para a sala de aula ou a gestão escolar.","q":"O curso trouxe ferramentas que você usa na sala de aula ou na gestão escolar? Pode dar um exemplo?","s":"Inclusão e educação especial (TEA, AEE), alfabetização, BNCC, tecnologia na educação, temas que faltaram."},{"cod":"EDU-2","curta":"Contou para plano de carreira ou pontuação?","q":"O curso contou para plano de carreira, progressão, designação ou pontuação em processo seletivo? Houve alguma dificuldade?","s":""}]},{"sigla":"SAU","nome":"Ciências da Saúde","perguntas":[{"cod":"SAU-1","curta":"Alinhado aos protocolos e à prática?","q":"O conteúdo estava de acordo com os protocolos e a prática atual da sua área?","s":"Aceitação por conselho e empregador, conciliação com plantões e escalas."},{"cod":"SAU-2","curta":"Faltou prática ou estudo de caso?","q":"Você sentiu falta de prática, estudos de caso ou demonstrações? Como isso poderia funcionar a distância?","s":""}]},{"sigla":"ENG","nome":"Engenharias","perguntas":[{"cod":"ENG-1","curta":"Normas, softwares e cálculos do dia a dia.","q":"O curso trabalhou normas, softwares e cálculos que você usa no dia a dia?","s":"Atividades práticas, exemplos de obras e projetos reais, segurança do trabalho."},{"cod":"ENG-2","curta":"Efeito no CREA ou no empregador.","q":"O certificado ou diploma teve o efeito esperado no CREA (registro e atribuições) ou no seu empregador?","s":""}]},{"sigla":"JUR","nome":"Jurídica","perguntas":[{"cod":"JUR-1","curta":"Legislação e jurisprudência atualizadas?","q":"O conteúdo estava atualizado com a legislação e a jurisprudência recentes?","s":"Professores com atuação prática, modelos e casos reais."},{"cod":"JUR-2","curta":"Ajudou na prática, na OAB ou em concursos?","q":"O curso ajudou na prática, como peças, audiências e rotina de escritório ou cartório, ou na preparação para OAB e concursos?","s":""}]},{"sigla":"NEG","nome":"Empresarial, TI, Negócios e MBA","perguntas":[{"cod":"NEG-1","curta":"Ferramentas e casos aplicados no trabalho.","q":"Os conteúdos trouxeram ferramentas e casos reais que você aplicou na empresa ou no seu negócio?","s":"Ocupação de cargo de gestão, empreendedorismo, contato com outros profissionais."},{"cod":"NEG-2","curta":"Temas atualizados com o mercado?","q":"Os temas estavam atualizados com o mercado, como dados, tecnologia, inteligência artificial e gestão de pessoas? O que faltou?","s":""}]},{"sigla":"PSI","nome":"Psicologia","perguntas":[{"cod":"PSI-1","curta":"Equilíbrio entre teoria e prática.","q":"Como foi o equilíbrio entre teoria e prática, com casos, supervisão e instrumentos de avaliação?","s":"Abordagens (ABA, TCC, neuropsicologia), exigências do conselho para atuação."},{"cod":"PSI-2","curta":"Segurança para atuar? O que faltou?","q":"O curso te deu segurança para atuar com o público ou a abordagem estudada? O que faltou?","s":""}]},{"sigla":"AMB","nome":"Meio Ambiente","perguntas":[{"cod":"AMB-1","curta":"Legislação, licenciamento e campo.","q":"O curso tratou de legislação, licenciamento e situações reais de campo?","s":"Visitas, estudos de caso, ferramentas como geoprocessamento."},{"cod":"AMB-2","curta":"Ligação com o trabalho na região.","q":"Como o curso se conectou com as oportunidades de trabalho da sua região, como agronegócio, saneamento, consultoria ou setor público?","s":""}]},{"sigla":"SSO","nome":"Serviço Social","perguntas":[{"cod":"SSO-1","curta":"Diálogo com a prática do assistente social.","q":"O conteúdo dialogou com a prática do assistente social, como políticas públicas, CRAS, CREAS, saúde e assistência?","s":"Exigências de concursos e editais da área."},{"cod":"SSO-2","curta":"O que mais ajudaria na atuação.","q":"O que mais ajudaria na sua atuação: estudos de caso, legislação atualizada ou instrumentos técnicos?","s":""}]},{"sigla":"OUT","nome":"Outras áreas (Estética, Gastronomia, Esporte, Artes e Lazer)","perguntas":[{"cod":"OUT-1","curta":"A parte prática a distância funcionou?","q":"Como foi aprender a parte prática, as técnicas e os procedimentos, a distância? Os vídeos e as demonstrações foram suficientes?","s":"Materiais práticos, demonstrações passo a passo, gestão do próprio negócio."},{"cod":"OUT-2","curta":"Ajudou a atender clientes ou empreender?","q":"O curso te ajudou a atender clientes, empreender ou aumentar sua renda?","s":""}]}]},"areaMap":{"Educação":"EDU","Ciências da Saúde":"SAU","Engenharias":"ENG","Jurídica":"JUR","Empresarial, TI e Negócios":"NEG","MBA Executivo":"NEG","Psicologia":"PSI","Meio Ambiente":"AMB","Serviço Social":"SSO"},"nivelMap":{"Pós-Graduação":"POS","Graduação":"GRA","Segunda Graduação":"SEG","Disciplinas Isoladas":"ISO"},"headers":["ID Fila","Nome","Nível","Curso","Área","Estrato","Certificadora","Data da entrevista","Entrevistadora","Duração (min)","Consentimento","Situação confirmada","Ocupação atual","3.1 Motivação (relato)","3.1 Motivação (categoria)","3.2 Escolha da instituição (relato)","3.2 Escolha da instituição (categoria)","3.3 Como conheceu","3.4 Expectativa atendida?","3.4 Expectativa (relato)","4.1 Conteúdo e materiais (relato)","4.1 Percepção","4.2 Plataforma (relato)","4.2 Percepção","4.3 Tutoria e professores (relato)","4.3 Percepção","4.4 Avaliações (relato)","4.4 Percepção","4.5 Prazos e rotina (relato)","4.5 Percepção","4.6 Atendimento e documentos (relato)","4.6 Percepção","5 Módulo do nível (respostas)","6 Módulo da área (respostas)","7A.1 Resultado concreto","7A.1 Resultado (relato)","7A.2 Documento aceito?","7A.3 Valeu o investimento?","7A.3 Investimento (relato)","7B.1 Momento da saída","7B.1 Motivo principal","7B.1 Decisão de sair (relato)","7B.2 Falou com a instituição antes?","7B.3 O que teria evitado","7B.4 Voltaria a estudar conosco?","8.1 Mudaria uma coisa","8.2 O que mais gostou","8.3 Nota de recomendação (0 a 10)","8.3 Motivo da nota","8.4 Pretende outro curso?","8.4 Área ou tema de interesse","8.5 Autoriza contato comercial?","8.6 Comentário final","Citação marcante","Tema principal","Temas secundários","Sentimento geral","Encaminhar para","Descrição da pendência","Status da pendência","Observações"]};
+const API_URL = String((window.PQ_CONFIG && window.PQ_CONFIG.apiUrl) || '').trim();
+const MODE = API_URL ? 'api' : 'demo';
+const CODE_KEY = 'pq-codigo-acesso';
+const DRAFT_KEY = 'pq-entrevista-rascunho';
+const store = {
+  get(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+};
+let LISTS = CFG.lists;
+let CODIGO = '';
+let PLANILHA = null;
+let ALUNO = null;
+let MOD = { mod5: '', mod6: '' };
+let MODANS = {};
+let timer = { start: null, acc: 0, h: null };
+const FIELDS = [];
+CFG.sections.forEach(s => (s.rows || []).forEach(r => r.fields.forEach(f => FIELDS.push(Object.assign({ section: s.id }, f)))));
+
+// ---------- utilidades
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function slug(s) { return 'f_' + String(s).normalize('NFD').replace(/[^\w]+/g, '_'); }
+function normCodigo(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function api(acao, dados) {
+  const corpo = JSON.stringify(Object.assign({ acao: acao, codigo: CODIGO }, dados || {}));
+  return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: corpo, redirect: 'follow' })
+    .catch(() => { throw new Error('sem conexão com a API. Confira a internet e o endereço em config.js'); })
+    .then(r => { if (!r.ok) throw new Error('a API respondeu com erro ' + r.status); return r.json(); })
+    .then(j => { if (!j || !j.ok) { const e = new Error((j && j.erro) || 'resposta inválida da API'); e.tipo = j && j.tipo; throw e; } return j.dados; });
+}
+function call(fn, arg) {
+  if (MODE === 'demo') return new Promise((res, rej) => { try { res(DEMO[fn](arg)); } catch (e) { rej(e); } });
+  if (fn === 'carregarListas') return api('entrar').then(d => { PLANILHA = d.planilha || null; return d.listas; });
+  if (fn === 'buscarAluno') return api('buscar', { id: arg });
+  if (fn === 'salvarEntrevista') return api('salvar', { id: arg.id, campos: arg.campos });
+  return Promise.reject(new Error('ação desconhecida'));
+}
+function hoje() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+// ---------- roteiro personalizado
+function tokens() {
+  const a = ALUNO || {};
+  const cert = a.certificadora || '';
+  const masc = /^(centro|instituto)/i.test(cert);
+  const nome = a.nome || '';
+  let mesano = '';
+  const m = /(\d{2})\/(\d{2})\/(\d{4})/.exec(a.dataConclusao || '');
+  if (m) mesano = MESES[parseInt(m[2], 10) - 1] + ' de ' + m[3];
+  let ocurso = '';
+  if (a.curso) {
+    if (a.nivel === 'Disciplinas Isoladas') {
+      const p = a.curso.split(/\s+-\s+Curso:\s*/i);
+      ocurso = 'a disciplina ' + p[0] + (p[1] ? ' (do curso de ' + p[1] + ')' : '');
+    } else ocurso = 'o curso de ' + a.curso;
+  }
+  const eu = ($('#f_entrevistadora') && $('#f_entrevistadora').value.trim().split(/\s+/)[0]) || '';
+  return {
+    nome: [nome, 'nome do aluno'], primeiro: [nome.split(/\s+/)[0] || '', 'primeiro nome'], eu: [eu, 'seu nome'],
+    cert: [cert, 'certificadora'], dacert: [cert ? (masc ? 'do ' : 'da ') + cert : '', 'da certificadora'],
+    acert: [cert ? (masc ? 'o ' : 'a ') + cert : '', 'a certificadora'], ocurso: [ocurso, 'o curso de …'],
+    curso: [a.curso || '', 'curso'], nivel: [a.nivel || '', 'nível'], mesano: [mesano, 'mês e ano']
+  };
+}
+function fill(text) {
+  const t = tokens();
+  return esc(text).replace(/\{\{(\w+)\}\}/g, (all, k) => {
+    const v = t[k]; if (!v) return all;
+    return v[0] ? '<span class="tk">' + esc(v[0]) + '</span>' : '<span class="tk vazio">' + esc(v[1]) + '</span>';
+  });
+}
+function scriptHTML(r) {
+  let h = '<div class="sh">' + esc(r.head || (r.say && r.say.length ? 'Diga' : 'Dica')) + '</div>';
+  (r.say || []).forEach(s => { h += '<p class="say" data-tpl="' + esc(s) + '">' + fill(s) + '</p>'; });
+  (r.probe || []).forEach((p, i) => { h += '<p class="probe">' + (i === 0 ? '<b>Se a resposta vier curta:</b> ' : '') + '“' + fill(p) + '”</p>'; });
+  if (r.tip) h += '<div class="tip">' + fill(r.tip) + '</div>';
+  return h;
+}
+function refreshScripts() { $$('.say[data-tpl]').forEach(el => { el.innerHTML = fill(el.getAttribute('data-tpl')); }); }
+
+// ---------- campos
+function opts(list) { return (LISTS[list] || []).filter(Boolean); }
+function fieldHTML(f) {
+  const id = slug(f.name);
+  const req = f.required ? '<span class="req">*</span>' : '';
+  const wrapAttr = ' data-field="' + esc(f.name) + '" data-type="' + f.type + '"' + (f.showIf ? ' data-showif="' + f.showIf + '"' : '');
+  let h = '<div class="fld"' + wrapAttr + '><label class="lb" for="' + id + '">' + esc(f.label) + req + '</label>';
+  if (f.type === 'text') h += '<input type="text" id="' + id + '">';
+  else if (f.type === 'textarea') h += '<textarea id="' + id + '" rows="3"></textarea>';
+  else if (f.type === 'select') h += '<select id="' + id + '"><option value="">Escolha…</option>' + opts(f.list).map(o => '<option>' + esc(o) + '</option>').join('') + '</select>';
+  else if (f.type === 'chips' || f.type === 'perc' || f.type === 'multichips') {
+    const multi = f.type === 'multichips';
+    h += '<div class="chips' + (f.type === 'perc' ? ' perc' : '') + '" id="' + id + '"' + (f.max ? ' data-max="' + f.max + '"' : '') + '>' +
+      opts(f.list).map(o => '<label class="chip"><input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + id + '" value="' + esc(o) + '"><span class="v-' + esc(o.split(' ')[0].normalize('NFD').replace(/[^\w]/g, '')) + '">' + esc(o) + '</span></label>').join('') + '</div>';
+  } else if (f.type === 'nota') {
+    let c = ''; for (let i = 0; i <= 10; i++) c += '<label class="chip"><input type="radio" name="' + id + '" value="' + i + '"><span class="' + (i <= 6 ? 'n-low' : i <= 8 ? 'n-mid' : 'n-high') + '">' + i + '</span></label>';
+    h += '<div class="nota" id="' + id + '">' + c + '</div>';
+  }
+  return h + '</div>';
+}
+function getVal(f) {
+  const id = slug(f.name), el = document.getElementById(id);
+  if (!el) return '';
+  if (f.type === 'chips' || f.type === 'perc' || f.type === 'nota') { const c = $('input:checked', el); return c ? c.value : ''; }
+  if (f.type === 'multichips') return $$('input:checked', el).map(i => i.value).join(', ');
+  return el.value.trim();
+}
+function setVal(f, v) {
+  const id = slug(f.name), el = document.getElementById(id);
+  if (!el || v == null) return;
+  if (f.type === 'chips' || f.type === 'perc' || f.type === 'nota') $$('input', el).forEach(i => { i.checked = (i.value === String(v)); });
+  else if (f.type === 'multichips') { const vs = String(v).split(', '); $$('input', el).forEach(i => { i.checked = vs.indexOf(i.value) >= 0; }); }
+  else el.value = v;
+}
+
+// ---------- montagem
+function identHTML() {
+  return '<div class="fld"><label class="lb" for="f_id">ID Fila<span class="req">*</span> <small>(coluna A da Fila de Ligações, ex.: F0001)</small></label>' +
+    '<div class="idline"><input type="text" id="f_id" placeholder="F0001" autocomplete="off"><button class="btn primary" id="buscarBtn" type="button" style="padding:9px 18px">Buscar</button></div></div>' +
+    '<div id="alunoBox"></div>' +
+    '<div class="grid3"><div class="fld"><label class="lb" for="f_entrevistadora">Entrevistadora<span class="req">*</span></label><input type="text" id="f_entrevistadora" list="dl_entrevistadoras" autocomplete="off"><datalist id="dl_entrevistadoras">' +
+    opts('Entrevistadoras').filter(o => o !== 'Nome da entrevistadora').map(o => '<option value="' + esc(o) + '">').join('') + '</datalist></div>' +
+    '<div class="fld"><label class="lb" for="f_data">Data da entrevista<span class="req">*</span></label><input type="date" id="f_data"></div>' +
+    '<div class="fld"><label class="lb" for="f_duracao">Duração (min)</label><input type="number" id="f_duracao" min="0" max="120" placeholder="cronômetro"></div></div>';
+}
+function render() {
+  let html = '';
+  CFG.sections.forEach(s => {
+    html += '<section class="sec" id="sec_' + s.id + '" data-show="' + (s.show || '') + '"><div class="sec-h ' + (s.tone || '') + '">' +
+      (s.badge ? '<span class="b">' + esc(s.badge) + '</span>' : '') + '<span class="ttl">' + esc(s.title) + '</span><span class="pill">' + esc(s.tempo) + '</span></div>' +
+      (s.sub ? '<div class="sec-sub">' + esc(s.sub) + '</div>' : '');
+    if (s.special === 'mod5' || s.special === 'mod6') {
+      html += '<div class="modwrap" id="mw_' + s.special + '"></div>';
+    } else {
+      (s.rows || []).forEach((r, i) => {
+        const left = (s.special === 'ident' && i === 0) ? identHTML() : (r.fields.length ? r.fields.map(fieldHTML).join('') : '<div style="color:var(--muted);font-size:14px">Leia o texto ao lado para encerrar a ligação.</div>');
+        html += '<div class="row"><div class="fieldcol">' + left + '</div><aside class="scriptcol">' + scriptHTML(r) + '</aside></div>';
+      });
+    }
+    if (s.id === 'b2') html += '<div class="row hidden" id="naoReconhece"><div class="fieldcol"><div class="alert warn">O aluno não reconhece o curso. Agradeça, encerre a ligação e salve: a Fila será marcada como “Dado incorreto”.</div></div><aside class="scriptcol"><div class="sh">Diga</div><p class="say">Tudo bem, obrigada pela atenção! Vou corrigir o nosso cadastro. Tenha um ótimo dia!</p></aside></div>';
+    if (s.id === 'b1') html += '<div class="row hidden" id="semConsent"><div class="fieldcol"><div class="alert warn">O aluno não aceitou participar. Agradeça, encerre e salve: a Fila será marcada como “Recusou”.</div></div><aside class="scriptcol"><div class="sh">Diga</div><p class="say">Tudo bem, agradeço a sua atenção. Tenha um ótimo dia!</p></aside></div>';
+    html += '</section>';
+  });
+  $('#app').innerHTML = html;
+  $('#f_data').value = hoje();
+  const ent = store.get('pq-entrevistadora'); if (ent) $('#f_entrevistadora').value = ent;
+  renderModules();
+  bind();
+  visibility();
+  refreshScripts();
+}
+function moduleOptions(kind) {
+  return CFG.modules[kind].map(m => '<option value="' + m.sigla + '">' + esc(m.nome) + '</option>').join('');
+}
+function renderModules() {
+  ['mod5', 'mod6'].forEach(k => {
+    const kind = k === 'mod5' ? 'nivel' : 'area';
+    const box = document.getElementById('mw_' + k);
+    if (!box) return;
+    // guarda o que já foi digitado
+    $$('textarea[data-cod]', box).forEach(t => { MODANS[t.getAttribute('data-cod')] = t.value; });
+    const sig = MOD[k];
+    let h = '<div class="row"><div class="fieldcol"><div class="modsel"><label class="lb" style="margin:0" for="sel_' + k + '">Módulo</label><select id="sel_' + k + '"><option value="">Escolha o módulo…</option>' + moduleOptions(kind) + '</select></div></div>' +
+      '<aside class="scriptcol"><div class="sh">Dica</div><div style="font-size:13.5px">' + (kind === 'nivel' ? 'Comece pela pergunta que tem mais a ver com o que o aluno já contou.' : 'Use a área real do curso do aluno, mesmo nos estratos “Outras áreas”.') + '</div></aside></div>';
+    const mod = CFG.modules[kind].find(m => m.sigla === sig);
+    if (mod) mod.perguntas.forEach(p => {
+      h += '<div class="row"><div class="fieldcol"><div class="fld"><label class="lb" for="m_' + p.cod + '"><span class="code">' + p.cod + '</span>' + esc(p.curta) + '</label><textarea id="m_' + p.cod + '" data-cod="' + p.cod + '" rows="2" placeholder="Deixe em branco se não perguntou."></textarea></div></div>' +
+        '<aside class="scriptcol"><div class="sh">Diga</div><p class="say" data-tpl="' + esc(p.q) + '">' + fill(p.q) + '</p>' + (p.s ? '<p class="probe"><b>Dica:</b> ' + esc(p.s) + '</p>' : '') + '</aside></div>';
+    });
+    box.innerHTML = h;
+    const sel = document.getElementById('sel_' + k); sel.value = sig || '';
+    sel.addEventListener('change', () => { MOD[k] = sel.value; renderModules(); saveDraft(); });
+    $$('textarea[data-cod]', box).forEach(t => { const c = t.getAttribute('data-cod'); if (MODANS[c]) t.value = MODANS[c]; t.addEventListener('input', () => { MODANS[c] = t.value; saveDraft(); }); });
+  });
+}
+function moduleText(k) {
+  const kind = k === 'mod5' ? 'nivel' : 'area';
+  const mod = CFG.modules[kind].find(m => m.sigla === MOD[k]);
+  if (!mod) return '';
+  return mod.perguntas.map(p => [p.cod, (MODANS[p.cod] || '').trim()]).filter(x => x[1]).map(x => x[0] + ': ' + x[1]).join('\n');
+}
+
+// ---------- regras de exibição
+function visibility() {
+  const cons = getVal({ name: 'Consentimento', type: 'chips' });
+  const sit = getVal({ name: 'Situação confirmada', type: 'chips' });
+  const recusa = cons === 'Não';
+  const naoRec = sit === 'Não reconhece o curso';
+  const pathB = sit === 'Cancelou' || sit === 'Trancou';
+  const pathA = sit === 'Concluiu' || sit === 'Concluiu e está em outro curso';
+  $$('section[data-show]').forEach(sec => {
+    const r = sec.getAttribute('data-show');
+    let show = true;
+    if (r === 'consent') show = !recusa;
+    if (r === 'interview') show = !recusa && !naoRec;
+    if (r === 'pathA') show = !recusa && pathA;
+    if (r === 'pathB') show = !recusa && pathB;
+    sec.classList.toggle('hidden', !show);
+  });
+  $('#semConsent').classList.toggle('hidden', !recusa);
+  $('#naoReconhece').classList.toggle('hidden', !naoRec);
+  const enc = getVal({ name: 'Encaminhar para', type: 'select' });
+  const pend = !!enc && enc !== 'Não há pendência';
+  $$('[data-showif="pendencia"]').forEach(el => el.classList.toggle('hidden', !pend));
+  if (pend && !getVal({ name: 'Status da pendência', type: 'select' })) setVal({ name: 'Status da pendência', type: 'select' }, 'Aberta');
+  // limite de temas secundários
+  $$('.chips[data-max]').forEach(box => {
+    const max = parseInt(box.getAttribute('data-max'), 10), n = $$('input:checked', box).length;
+    $$('input', box).forEach(i => { i.disabled = !i.checked && n >= max; });
+  });
+}
+function isShown(el) { return el && !el.closest('.hidden'); }
+
+// ---------- aluno
+function alunoCard(a) {
+  const dig = String(a.telefone || '').replace(/\D/g, '');
+  const tel = a.telefone ? '<a href="tel:+55' + dig + '">' + esc(a.telefone) + '</a> · <a href="https://wa.me/55' + dig + '" target="_blank" rel="noopener">WhatsApp</a>' : '—';
+  const kv = [['Telefone', tel, true], ['Nível', a.nivel], ['Área', a.area], ['Curso', a.curso], ['Certificadora', a.certificadora], ['Concluiu em', a.dataConclusao],
+              ['Cursos concluídos', a.qtdCursos], ['UF · fuso', (a.uf || '') + (a.fuso ? ' · ' + a.fuso : '')], ['Status na Fila', a.statusFinal]];
+  let h = '<div class="card"><div class="nm">' + esc(a.nome) + '</div><div class="kv">' + kv.map(x => '<div><span>' + x[0] + '</span>' + (x[2] ? x[1] : esc(x[1] || '—')) + '</div>').join('') + '</div></div>';
+  if (a.entrevistaExistente) h += '<div class="alert warn" style="margin-top:10px">Já existe uma entrevista deste aluno na linha ' + a.entrevistaExistente + ' do Registro. Salvar de novo cria uma segunda linha.</div>';
+  if (String(a.qtdCursos) && parseInt(a.qtdCursos, 10) > 1) h += '<div class="alert info" style="margin-top:10px">Este aluno concluiu ' + esc(a.qtdCursos) + ' cursos. Foque no curso acima e deixe ele comparar com os outros, se quiser.</div>';
+  return h;
+}
+function aplicarAluno(a) {
+  ALUNO = a;
+  $('#alunoBox').innerHTML = a ? alunoCard(a) : '';
+  $('#who').innerHTML = a ? '<b>' + esc(a.nome) + '</b> · ' + esc(a.id) + ' · ' + esc(a.nivel) + ' · ' + esc(a.area) : 'Nenhum aluno carregado. Digite o ID Fila abaixo.';
+  if (a) {
+    if (!MOD.mod5) MOD.mod5 = CFG.nivelMap[a.nivel] || '';
+    if (!MOD.mod6) MOD.mod6 = CFG.areaMap[a.area] || (a.area ? 'OUT' : '');
+  }
+  renderModules();
+  refreshScripts();
+}
+function buscar() {
+  const id = $('#f_id').value.trim().toUpperCase();
+  $('#f_id').value = id;
+  if (!id) { $('#alunoBox').innerHTML = '<div class="alert err">Digite o ID Fila.</div>'; return; }
+  $('#buscarBtn').disabled = true; $('#alunoBox').innerHTML = '<div class="alert info">Buscando ' + esc(id) + '…</div>';
+  if (!ALUNO || ALUNO.id !== id) MODANS = {};
+  MOD = { mod5: '', mod6: '' };
+  call('buscarAluno', id).then(a => {
+    $('#buscarBtn').disabled = false;
+    if (!a || !a.encontrado) { ALUNO = null; aplicarAluno(null); $('#alunoBox').innerHTML = '<div class="alert err">ID ' + esc(id) + ' não encontrado na Fila de Ligações.</div>'; return; }
+    aplicarAluno(a); limparErro($('#f_id')); saveDraft();
+  }).catch(e => { $('#buscarBtn').disabled = false; $('#alunoBox').innerHTML = '<div class="alert err">Não foi possível buscar: ' + esc(e && e.message || e) + '</div>'; if (e && e.tipo === 'ACESSO') mostrarLogin('Seu código de acesso não vale mais. Digite o código atual.'); });
+}
+
+// ---------- cronômetro
+function tick() {
+  const s = Math.floor((timer.acc + (timer.start ? Date.now() - timer.start : 0)) / 1000);
+  $('#tm').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+function toggleTimer() {
+  if (timer.start) { timer.acc += Date.now() - timer.start; timer.start = null; clearInterval(timer.h); $('#tmBtn').textContent = 'Continuar'; }
+  else { timer.start = Date.now(); timer.h = setInterval(tick, 500); $('#tmBtn').textContent = 'Pausar'; }
+  tick(); saveDraft();
+}
+function minutos() { return Math.round((timer.acc + (timer.start ? Date.now() - timer.start : 0)) / 60000); }
+
+// ---------- rascunho
+let draftT = null;
+function snapshot() {
+  const v = {}; FIELDS.forEach(f => { v[f.name] = getVal(f); });
+  return { aluno: ALUNO, id: $('#f_id') ? $('#f_id').value : '', v: v, mod: MOD, modans: MODANS, data: $('#f_data').value, ent: $('#f_entrevistadora').value, dur: $('#f_duracao').value, acc: timer.acc + (timer.start ? Date.now() - timer.start : 0), at: Date.now() };
+}
+function saveDraft() { clearTimeout(draftT); draftT = setTimeout(() => { if (!$('#f_data')) return; if (ALUNO || FIELDS.some(f => getVal(f))) store.set(DRAFT_KEY, JSON.stringify(snapshot())); }, 500); }
+function restoreDraft(d) {
+  $('#f_id').value = d.id || ''; $('#f_data').value = d.data || hoje(); $('#f_entrevistadora').value = d.ent || ''; $('#f_duracao').value = d.dur || '';
+  MOD = d.mod || { mod5: '', mod6: '' }; MODANS = d.modans || {}; timer.acc = d.acc || 0; tick();
+  FIELDS.forEach(f => setVal(f, d.v ? d.v[f.name] : ''));
+  aplicarAluno(d.aluno || null); visibility();
+}
+function draftBanner() {
+  const raw = store.get(DRAFT_KEY); if (!raw) return;
+  let d; try { d = JSON.parse(raw); } catch (e) { return; }
+  const quem = d.aluno ? d.aluno.nome + ' (' + d.aluno.id + ')' : 'sem aluno';
+  const b = document.createElement('div'); b.className = 'banner draft';
+  b.innerHTML = '<span class="sp">Há uma entrevista não salva: <b>' + esc(quem) + '</b>, de ' + new Date(d.at).toLocaleString('pt-BR') + '.</span><button class="btn ghost" type="button" id="dRec">Recuperar</button><button class="btn ghost" type="button" id="dDel">Descartar</button>';
+  $('#banners').appendChild(b);
+  $('#dRec').onclick = () => { restoreDraft(d); b.remove(); };
+  $('#dDel').onclick = () => { store.del(DRAFT_KEY); b.remove(); };
+}
+
+// ---------- validação e envio
+function marcar(el, msg) {
+  const alvo = el.closest('.idline') || el;
+  alvo.classList.add('fielderr');
+  const m = document.createElement('div'); m.className = 'errmsg'; m.textContent = msg; alvo.parentNode.insertBefore(m, alvo.nextSibling);
+}
+function limparErro(el) {
+  const alvo = el && el.closest && el.closest('.fielderr');
+  if (!alvo) return;
+  alvo.classList.remove('fielderr');
+  if (alvo.nextSibling && alvo.nextSibling.classList && alvo.nextSibling.classList.contains('errmsg')) alvo.nextSibling.remove();
+  if (!$('.errmsg')) $('#footMsg').textContent = 'As respostas vão para a aba Registro de Entrevistas da planilha de coleta.';
+}
+function validar() {
+  $$('.fielderr').forEach(e => e.classList.remove('fielderr')); $$('.errmsg').forEach(e => e.remove());
+  const erros = [];
+  if (!ALUNO) erros.push([$('#f_id'), 'Busque o aluno pelo ID Fila.']);
+  if (!$('#f_entrevistadora').value.trim()) erros.push([$('#f_entrevistadora'), 'Informe a entrevistadora.']);
+  if (!$('#f_data').value) erros.push([$('#f_data'), 'Informe a data.']);
+  FIELDS.filter(f => f.required).forEach(f => { const el = document.getElementById(slug(f.name)); if (isShown(el) && !getVal(f)) erros.push([el, 'Campo obrigatório.']); });
+  erros.forEach(e => marcar(e[0], e[1]));
+  if (erros.length) erros[0][0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+  return erros.length === 0;
+}
+function payload() {
+  const campos = {};
+  FIELDS.forEach(f => { const el = document.getElementById(slug(f.name)); campos[f.name] = isShown(el) ? getVal(f) : ''; });
+  const entrevista = !isShown($('#sec_b3')) ? false : true;
+  campos['5 Módulo do nível (respostas)'] = entrevista ? moduleText('mod5') : '';
+  campos['6 Módulo da área (respostas)'] = entrevista ? moduleText('mod6') : '';
+  campos['Data da entrevista'] = $('#f_data').value;
+  campos['Entrevistadora'] = $('#f_entrevistadora').value.trim();
+  let dur = $('#f_duracao').value.trim();
+  if (!dur && minutos() > 0) dur = String(minutos());
+  campos['Duração (min)'] = dur;
+  return { id: ALUNO ? ALUNO.id : '', campos: campos };
+}
+function salvar() {
+  if (!validar()) { $('#footMsg').innerHTML = '<span style="color:var(--red);font-weight:600">Revise os campos marcados em vermelho.</span>'; return; }
+  const p = payload();
+  $('#saveBtn').disabled = true; $('#saveTop').disabled = true;
+  $('#saveBtn').innerHTML = '<span class="spin"></span>Salvando…';
+  call('salvarEntrevista', p).then(r => {
+    clearTimeout(draftT); store.del(DRAFT_KEY);
+    if (timer.start) toggleTimer();
+    $('#foot').classList.add('hidden');
+    $('#app').innerHTML = '<div class="done"><div class="big">✓</div><h2>Entrevista salva</h2><p>' + esc(ALUNO.nome) + ' (' + esc(ALUNO.id) + ') foi gravado na <b>linha ' + esc(r.linha) + '</b> da aba Registro de Entrevistas.</p>' +
+      '<p>Status na Fila de Ligações: <b>' + esc(r.status) + '</b>.</p><p style="color:var(--muted);font-size:14px">Lembre de marcar “Status (Contato realizado)” na planilha Concluintes Unificado.</p>' +
+      '<button class="btn primary" type="button" id="novaBtn">Nova entrevista</button></div>';
+    $('.colhead').classList.add('hidden');
+    $('#novaBtn').onclick = novaEntrevista;
+    window.scrollTo(0, 0);
+  }).catch(e => {
+    $('#saveBtn').disabled = false; $('#saveTop').disabled = false; $('#saveBtn').textContent = 'Salvar entrevista na planilha';
+    $('#footMsg').innerHTML = '<span style="color:var(--red);font-weight:600">Não foi possível salvar: ' + esc(e && e.message || e) + '. Nada foi perdido; tente de novo.</span>';
+    if (e && e.tipo === 'ACESSO') mostrarLogin('Seu código de acesso não vale mais. Digite o código atual e clique em Salvar de novo.');
+  });
+}
+function novaEntrevista() {
+  clearInterval(timer.h);
+  ALUNO = null; MOD = { mod5: '', mod6: '' }; MODANS = {}; timer = { start: null, acc: 0, h: null }; tick(); $('#tmBtn').textContent = 'Iniciar';
+  $('#foot').classList.remove('hidden'); $('.colhead').classList.remove('hidden');
+  $('#saveBtn').disabled = false; $('#saveTop').disabled = false; $('#saveBtn').textContent = 'Salvar entrevista na planilha';
+  $('#footMsg').textContent = 'As respostas vão para a aba Registro de Entrevistas da planilha de coleta.';
+  render(); aplicarAluno(null); window.scrollTo(0, 0);
+}
+function bind() {
+  $('#buscarBtn').onclick = buscar;
+  $('#f_id').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); buscar(); } });
+  $('#f_id').addEventListener('change', () => { const v = $('#f_id').value.trim().toUpperCase(); if (v && (!ALUNO || ALUNO.id !== v)) buscar(); });
+  $('#f_entrevistadora').addEventListener('input', () => { store.set('pq-entrevistadora', $('#f_entrevistadora').value.trim()); refreshScripts(); });
+}
+function bindOnce() {
+  $('#app').addEventListener('change', e => { limparErro(e.target); visibility(); saveDraft(); });
+  $('#app').addEventListener('input', e => { limparErro(e.target); if (e.target.tagName === 'TEXTAREA') { e.target.style.height = 'auto'; e.target.style.height = Math.min(e.target.scrollHeight + 2, 420) + 'px'; } saveDraft(); });
+}
+
+// ---------- acesso
+function mostrarLogin(msg) {
+  $('#login').classList.remove('hidden');
+  $('#loginMsg').innerHTML = msg ? '<div class="alert ' + (/inválido|não vale/.test(msg) ? 'err' : 'info') + '">' + esc(msg) + '</div>' : '';
+  $('#entrarBtn').disabled = false;
+  setTimeout(() => $('#codigoInput').focus(), 50);
+}
+function mostrarPlanilha() {
+  if (MODE === 'demo') { $('#planilhaInfo').innerHTML = 'Modo de demonstração: nada é gravado.'; return; }
+  const p = PLANILHA || {};
+  $('#planilhaInfo').innerHTML = 'Respostas gravadas em: ' + (p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.nome || 'planilha de coleta') + '</a>' : esc(p.nome || 'planilha de coleta')) +
+    ' · aba Registro de Entrevistas · <a href="#" id="sairLink">Sair</a>';
+  $('#sairLink').onclick = ev => { ev.preventDefault(); store.del(CODE_KEY); CODIGO = ''; mostrarLogin('Você saiu deste navegador. Digite o código para entrar de novo.'); };
+}
+function entrar() {
+  $('#entrarBtn').disabled = true;
+  $('#loginMsg').innerHTML = '<div class="alert info">Conectando…</div>';
+  return call('carregarListas').then(l => {
+    store.set(CODE_KEY, CODIGO);
+    if (l && Object.keys(l).length) LISTS = Object.assign({}, CFG.lists, l);
+    $('#login').classList.add('hidden'); $('#loginMsg').innerHTML = ''; $('#entrarBtn').disabled = false;
+    if (!$('#f_id')) { render(); draftBanner(); }
+    mostrarPlanilha();
+  }).catch(e => {
+    if (e && e.tipo === 'ACESSO') { store.del(CODE_KEY); CODIGO = ''; mostrarLogin('Código de acesso inválido. Confira com a coordenação da pesquisa.'); }
+    else mostrarLogin('Não foi possível conectar: ' + (e && e.message || e) + '.');
+  });
+}
+
+// ---------- modo de demonstração (sem API configurada)
+const DEMO = {
+  carregarListas: () => CFG.lists,
+  buscarAluno: id => ({ encontrado: true, id: id, nome: 'Aluna de Exemplo da Silva', telefone: '(31) 90000-0000', nivel: 'Pós-Graduação', curso: 'Neuropsicopedagogia Institucional e Clínica',
+    area: 'Educação', estrato: 'Pós-Graduação | Educação', certificadora: 'Faculdade Prominas', dataConclusao: '15/03/2026', qtdCursos: '2', uf: 'MG', fuso: 'Mesmo horário', statusFinal: 'Pendente', entrevistaExistente: 0 }),
+  salvarEntrevista: p => { window.__ultimoEnvio = p; return { linha: 3, status: 'Entrevista realizada' }; }
+};
+
+// ---------- início
+document.addEventListener('DOMContentLoaded', () => {
+  if (MODE === 'demo') {
+    const b = document.createElement('div'); b.className = 'banner demo';
+    b.innerHTML = '<span class="sp"><b>Modo de demonstração.</b> O formulário ainda não está ligado à planilha (falta o endereço da API em config.js): a busca usa um aluno de exemplo e nada é gravado.</span>';
+    $('#banners').appendChild(b);
+  }
+  $('#loginForm').addEventListener('submit', ev => { ev.preventDefault(); CODIGO = normCodigo($('#codigoInput').value); if (!CODIGO) { mostrarLogin('Digite o código de acesso.'); return; } entrar(); });
+  $('#tmBtn').onclick = toggleTimer;
+  bindOnce();
+  $('#saveBtn').onclick = salvar; $('#saveTop').onclick = salvar;
+  let limparT = null;
+  $('#clearBtn').onclick = () => {
+    const btn = $('#clearBtn');
+    if (!btn.dataset.armado) { btn.dataset.armado = '1'; btn.textContent = 'Clique de novo para limpar'; limparT = setTimeout(() => { delete btn.dataset.armado; btn.textContent = 'Limpar'; }, 4000); return; }
+    clearTimeout(limparT); delete btn.dataset.armado; btn.textContent = 'Limpar';
+    clearTimeout(draftT); store.del(DRAFT_KEY); novaEntrevista();
+  };
+  if (MODE === 'demo') { call('carregarListas').then(l => { LISTS = l; render(); draftBanner(); mostrarPlanilha(); }); return; }
+  CODIGO = normCodigo(store.get(CODE_KEY));
+  if (!CODIGO) { $('#app').innerHTML = '<div class="sec"><div class="empty">Digite o código de acesso para começar.</div></div>'; mostrarLogin(''); }
+  else { $('#app').innerHTML = '<div class="sec"><div class="empty">Conectando à planilha…</div></div>'; entrar(); }
+});
+</script>
+</body>
+</html>
