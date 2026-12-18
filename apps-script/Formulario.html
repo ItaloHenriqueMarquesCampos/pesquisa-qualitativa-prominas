@@ -170,7 +170,7 @@ input.ro { background: #F4F2FD; border-color: #DFE1F3; color: #0B0B30; font-weig
 </div></footer>
 <div class="overlay hidden" id="login"><div class="lcard">
   <div class="lt">Pesquisa Qualitativa dos Cursos</div>
-  <h2>Código de acesso da equipe</h2>
+  <h2>Seu código de acesso</h2>
   <p>Digite o seu código pessoal, enviado pela coordenação da pesquisa. Ele identifica você nas entrevistas e fica salvo neste navegador.</p>
   <form id="loginForm" autocomplete="on"><input type="text" name="username" value="equipe-pesquisa" autocomplete="username" hidden>
   <input type="password" id="codigoInput" autocomplete="current-password" spellcheck="false" placeholder="XXXX-XXXX-XXXX">
@@ -641,7 +641,7 @@ function iniciar(url) {
     return;
   }
   CODIGO = normCodigo(store.get(CODE_KEY));
-  if (!CODIGO) { $('#app').innerHTML = '<div class="sec"><div class="empty">Digite o código de acesso para começar.</div></div>'; mostrarLogin(''); }
+  if (!CODIGO) { $('#app').innerHTML = '<div class="sec"><div class="empty">Digite o seu código de acesso para começar.</div></div>'; mostrarLogin(''); }
   else { $('#app').innerHTML = '<div class="sec"><div class="empty">Conectando à planilha…</div></div>'; entrar(); }
 }
 document.addEventListener('DOMContentLoaded', () => {
