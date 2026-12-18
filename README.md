@@ -28,7 +28,8 @@ index.html + config.js             apps-script/Codigo.gs             planilha de
 - O código é criado dentro do Apps Script e fica guardado nas propriedades do script, junto com o ID da planilha. Nenhum dos dois fica no GitHub.
 - O formulário relê o `config.js` a cada visita, sem usar cópia antiga guardada pelo navegador. Sem o endereço da API, ele mostra um aviso e não deixa buscar nem gravar.
 - Para treinar sem gravar nada, abra o link com `?demo` no final: a busca mostra um aluno fictício.
-- Os blocos aparecem conforme a conversa: o bloco 7A para quem concluiu, o 7B para quem cancelou ou trancou, e os módulos de nível e de área de acordo com o aluno.
+- O roteiro tem a abertura com o consentimento, 6 perguntas com resposta digitada e o encerramento. Se o aluno não aceitar participar, as perguntas somem e a Fila fica como Recusou.
+- A pergunta 4 (material didático) só aceita número de 0 a 5, no formulário e na API. O roteiro troca “sua pós” por “sua graduação”, “sua segunda graduação” ou “seu curso”, conforme o nível do aluno.
 
 ## Instalação (uma vez)
 

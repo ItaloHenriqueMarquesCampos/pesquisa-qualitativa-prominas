@@ -31,7 +31,9 @@ const ABA_LISTAS = 'Listas';
 const LINHA_CABECALHO_REGISTRO = 2;
 const COLUNAS_AUTOMATICAS = ['Nome', 'Nível', 'Curso', 'Área', 'Estrato', 'Certificadora'];
 const COLUNAS_DATA = ['Data da entrevista'];
-const COLUNAS_NUMERO = ['Duração (min)', '8.3 Nota de recomendação (0 a 10)'];
+const COLUNAS_NUMERO = ['Duração (min)', '4. Como você avalia o material didático (de 0 a 5)?'];
+// Faixa aceita nas colunas de nota. Fora dela (ou se não for número), a entrevista não é gravada.
+const FAIXAS = { '4. Como você avalia o material didático (de 0 a 5)?': [0, 5] };
 const TAMANHO_MAXIMO_TEXTO = 5000;
 
 // ------------------------------------------------------------------ configuração
@@ -241,6 +243,10 @@ function valorCelula_(nome, valor) {
   }
   if (COLUNAS_NUMERO.indexOf(nome) >= 0) {
     const n = Number(valor.replace(',', '.'));
+    const faixa = FAIXAS[nome];
+    if (faixa && (!/^\d+([.,]\d+)?$/.test(valor) || n < faixa[0] || n > faixa[1])) {
+      throw erro_('A resposta de "' + nome + '" deve ser um número de ' + faixa[0] + ' a ' + faixa[1] + '.', 'DADOS');
+    }
     return isNaN(n) ? "'" + valor : n;
   }
   if (/^[=+@-]/.test(valor) || /^[\d\s.,:\/-]+$/.test(valor)) return "'" + valor;
