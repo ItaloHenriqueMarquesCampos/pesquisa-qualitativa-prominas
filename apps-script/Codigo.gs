@@ -210,8 +210,9 @@ function escHtml_(s) {
 /** Abre o formulário. Com ?demo no link, abre o modo de treino (aluno fictício, nada é gravado). */
 function doGet(e) {
   const demo = !!(e && e.parameter && Object.prototype.hasOwnProperty.call(e.parameter, 'demo'));
+  // A marca fica dentro de um texto no Formulario.html porque o Apps Script tira os comentários do HTML que serve.
   const html = HtmlService.createHtmlOutputFromFile('Formulario').getContent()
-    .replace('/*__BOOT__*/', 'window.PQ_BOOT = ' + JSON.stringify({ gas: true, demo: demo }) + ';');
+    .replace(/__PQ_BOOT__/g, demo ? 'gas demo' : 'gas');
   return HtmlService.createHtmlOutput(html)
     .setTitle('Entrevista · Pesquisa Qualitativa')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
