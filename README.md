@@ -1,59 +1,52 @@
 # Formulário de entrevista · Pesquisa Qualitativa dos Cursos
 
-Formulário online usado pela equipe do Grupo Prominas nas entrevistas por telefone da pesquisa qualitativa com alunos e ex-alunos. Cada pergunta tem, ao lado, um exemplo do roteiro para a entrevistadora usar como referência de como conversar e perguntar.
+Código-fonte do formulário que a equipe do Grupo Prominas usa nas entrevistas por telefone da pesquisa qualitativa com alunos e ex-alunos. Cada pergunta tem, ao lado, um exemplo do roteiro para quem entrevista usar como referência de como conversar e perguntar.
 
-**Formulário:** https://italohenriquemarquescampos.github.io/pesquisa-qualitativa-prominas/
+**Formulário:** App da Web do Google Apps Script. O link fica no menu **Pesquisa Qualitativa > Abrir formulário de entrevista** da planilha de coleta e é enviado pela coordenação da pesquisa. Para treinar sem gravar nada, acrescente `?demo` no fim do link.
 
 ![Prévia do formulário com dados fictícios](docs/previa.png)
-
-## Para onde vão as respostas
-
-As respostas são gravadas na planilha de coleta do Google Sheets **"Pesquisa Qualitativa dos Cursos – Coleta (Grupo Prominas)"**:
-
-- aba **Registro de Entrevistas**: uma linha por entrevista, com as colunas na ordem do roteiro;
-- aba **Fila de Ligações**: o status do aluno e a tentativa de contato são atualizados a cada envio;
-- abas **Metas** e **Painel**: atualizam sozinhas a partir do Registro.
-
-O nome e o link da planilha aparecem no rodapé do formulário depois que você entra com o código de acesso, e também no registro de execução da função `configurar` do Apps Script. A planilha é privada e o link dela não fica neste repositório, que é público.
 
 ## Como funciona
 
 ```
-Formulário (GitHub Pages)      →   API (Google Apps Script)      →   Google Sheets
-index.html + config.js             apps-script/Codigo.gs             planilha de coleta
+Formulário + API (Google Apps Script, App da Web)          →   Google Sheets
+apps-script/Formulario.html + apps-script/Codigo.gs            planilha de coleta
 ```
 
-- Qualquer pessoa abre o formulário. Para buscar alunos e salvar entrevistas, é preciso o **código de acesso da equipe**.
+- O próprio Apps Script entrega o formulário e grava as respostas. O antigo endereço do GitHub Pages foi desativado (`index.html` mostra só um aviso).
+- **Cada pessoa da equipe tem um código de acesso próprio.** Ao entrar, o nome do entrevistador aparece sozinho no formulário, sem poder ser editado, e é gravado pelo servidor na coluna **Entrevistador(a)** do Registro.
 - Ao digitar o **ID Fila** (por exemplo, `F0001` ou só `1`), os dados do aluno vêm da aba Fila de Ligações e aparecem sozinhos no formulário e no roteiro.
-- O código é criado dentro do Apps Script e fica guardado nas propriedades do script, junto com o ID da planilha. Nenhum dos dois fica no GitHub.
-- O formulário relê o `config.js` a cada visita, sem usar cópia antiga guardada pelo navegador. Sem o endereço da API, ele mostra um aviso e não deixa buscar nem gravar.
-- Para treinar sem gravar nada, abra o link com `?demo` no final: a busca mostra um aluno fictício.
+- **Cronômetro no topo da tela:** o botão **Iniciar** só libera depois que o aluno é carregado. **Pausar** e **Continuar** separam o tempo de conversa do tempo parado. Ao salvar, o Registro recebe o tempo em contagem, o tempo em pausa e o tempo total, em minutos.
 - O roteiro tem a abertura com o consentimento, 6 perguntas com resposta digitada e o encerramento. Se o aluno não aceitar participar, as perguntas somem e a Fila fica como Recusou.
-- A pergunta 4 (material didático) só aceita número de 0 a 5, no formulário e na API. O roteiro troca “sua pós” por “sua graduação”, “sua segunda graduação” ou “seu curso”, conforme o nível do aluno.
+- A pergunta 4 (material didático) só aceita número de 0 a 5, no formulário e na API.
+- A aba **Dashboard** da planilha mostra os indicadores das respostas e de cada entrevistador(a).
 
-## Instalação (uma vez)
+## Instalação e atualização
 
 1. Na planilha de coleta, abra **Extensões > Apps Script**.
-2. Substitua o conteúdo de `Código.gs` pelo arquivo [`apps-script/Codigo.gs`](apps-script/Codigo.gs) e salve. Se houver um arquivo `Formulario.html` de uma versão anterior, apague-o.
-3. No topo do editor, escolha a função **configurar** e clique em **Executar**. Autorize o acesso. O registro de execução mostra o **código de acesso da equipe** e o link da planilha.
-4. Clique em **Implantar > Nova implantação**, escolha **App da Web** e use *Executar como: Eu* e *Quem pode acessar: Qualquer pessoa*. Copie o URL do app da Web (termina em `/exec`).
-5. Neste repositório, edite [`config.js`](config.js) e cole o URL em `apiUrl`. Em um ou dois minutos o formulário publicado passa a gravar na planilha.
-6. Envie o link do formulário e o código de acesso à equipe por um canal privado.
+2. Substitua o conteúdo de `Código.gs` por [`apps-script/Codigo.gs`](apps-script/Codigo.gs). Crie (ou substitua) o arquivo HTML **Formulario** com [`apps-script/Formulario.html`](apps-script/Formulario.html). Salve.
+3. Só na primeira vez: escolha a função **configurar** e clique em **Executar**. Ela guarda a planilha e cria um código para cada pessoa da equipe; a lista aparece no registro de execução.
+4. Publique: **Implantar > Gerenciar implantações > Editar > Versão: Nova versão > Implantar**. O link continua o mesmo. Na primeira publicação, use **Nova implantação > App da Web**, *Executar como: Eu* e *Quem pode acessar: Qualquer pessoa*.
+5. Envie o link do formulário e o código de cada pessoa por um canal privado.
 
-Depois da instalação, o menu **Pesquisa Qualitativa** da planilha mostra o link do formulário e o código de acesso.
+## Códigos de acesso
+
+- A coordenação vê e administra os códigos pelo menu **Pesquisa Qualitativa** da planilha: **Ver códigos de acesso**, **Trocar o código de uma pessoa** e **Incluir pessoa na equipe**. Esses itens pedem o código de quem é da coordenação.
+- Os códigos ficam nas propriedades do script, nunca neste repositório.
+- Quando alguém sai da equipe, troque o código dessa pessoa: o antigo deixa de valer na hora.
 
 ## Segurança e dados pessoais
 
-- Este repositório não contém dados de alunos. O aluno que aparece na prévia e no modo de treino é fictício.
-- O código de acesso protege a busca de alunos, que devolve nome e telefone, e a gravação de entrevistas. Compartilhe só com a equipe e troque o código quando alguém sair, rodando **trocarCodigoDeAcesso** no Apps Script.
-- Ao alterar o `Codigo.gs`, publique uma nova versão em **Implantar > Gerenciar implantações > Editar > Nova versão**. Assim a mudança entra no ar sem mudar o URL da API.
+- Este repositório é privado e não contém dados de alunos. O aluno da prévia e do modo de treino é fictício.
+- O código de acesso protege a busca de alunos, que devolve nome e telefone, e a gravação de entrevistas.
 - O formulário guarda o rascunho da entrevista e o código só no navegador de quem preenche. Em computador compartilhado, use **Sair**, no rodapé.
+- As funções internas do `Codigo.gs` terminam em `_` e não podem ser chamadas pelo navegador.
 
 ## Arquivos
 
 | Arquivo | Conteúdo |
 |---|---|
-| `index.html` | O formulário: HTML, CSS e JavaScript em um arquivo, sem dependências. |
-| `config.js` | Endereço da API do Apps Script. |
-| `apps-script/Codigo.gs` | API que busca o aluno na Fila de Ligações e grava no Registro de Entrevistas. |
+| `apps-script/Codigo.gs` | Entrega o formulário, busca o aluno na Fila de Ligações, grava no Registro de Entrevistas e administra os códigos. |
+| `apps-script/Formulario.html` | O formulário: HTML, CSS e JavaScript em um arquivo. |
+| `index.html` | Aviso de que o antigo endereço do GitHub Pages foi desativado. |
 | `docs/previa.png` | Imagem do formulário com dados fictícios. |
