@@ -3,17 +3,6 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/",
-      "has": [{ "type": "query", "key": "demo" }],
-      "destination": "https://script.google.com/macros/s/AKfycbz6CPM1zGG7RjielYwyel4cdGUimzgOjfv3J_DH0I5ZozaZUvMf5TfK42p8lV09zhlG/exec?demo",
-      "permanent": false
-    },
-    {
-      "source": "/",
-      "destination": "https://script.google.com/macros/s/AKfycbz6CPM1zGG7RjielYwyel4cdGUimzgOjfv3J_DH0I5ZozaZUvMf5TfK42p8lV09zhlG/exec",
-      "permanent": false
-    },
-    {
       "source": "/treino",
       "destination": "https://script.google.com/macros/s/AKfycbz6CPM1zGG7RjielYwyel4cdGUimzgOjfv3J_DH0I5ZozaZUvMf5TfK42p8lV09zhlG/exec?demo",
       "permanent": false
@@ -25,7 +14,8 @@
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
         { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" }
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Cache-Control", "value": "no-cache" }
       ]
     }
   ]

@@ -49,5 +49,5 @@ apps-script/Formulario.html + apps-script/Codigo.gs            planilha de colet
 | `apps-script/Codigo.gs` | Entrega o formulário, busca o aluno na Fila de Ligações, grava no Registro de Entrevistas e administra os códigos. |
 | `apps-script/Formulario.html` | O formulário: HTML, CSS e JavaScript em um arquivo. |
 | `index.html` | Aviso de que o antigo endereço do GitHub Pages foi desativado. |
-| `vercel/` | Link curto na Vercel: `vercel.json` encaminha `/` para o formulário e `/treino` para o modo de treino; `index.html` é a página de reserva. |
+| `vercel/` | Link curto na Vercel: `index.html` encaminha para o formulário (com `?demo`, para o modo de treino) e `vercel.json` encaminha `/treino` para o modo de treino. |
 | `docs/previa.png` | Imagem do formulário com dados fictícios. |
