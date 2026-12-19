@@ -2,7 +2,7 @@
 
 Código-fonte do formulário que a equipe do Grupo Prominas usa nas entrevistas por telefone da pesquisa qualitativa com alunos e ex-alunos. Cada pergunta tem, ao lado, um exemplo do roteiro para quem entrevista usar como referência de como conversar e perguntar.
 
-**Formulário:** App da Web do Google Apps Script. O link fica no menu **Pesquisa Qualitativa > Abrir formulário de entrevista** da planilha de coleta e é enviado pela coordenação da pesquisa. Para treinar sem gravar nada, acrescente `?demo` no fim do link.
+**Formulário:** App da Web do Google Apps Script. Link curto, na Vercel: **https://pesquisa-qualitativa-prominas.vercel.app**, que encaminha para o App da Web. O modo de treino, que não grava nada, fica em **https://pesquisa-qualitativa-prominas.vercel.app/treino** (ou no link do App da Web com `?demo` no fim). O link do App da Web também fica no menu **Pesquisa Qualitativa > Abrir formulário de entrevista** da planilha de coleta.
 
 ![Prévia do formulário com dados fictícios](docs/previa.png)
 
@@ -49,4 +49,5 @@ apps-script/Formulario.html + apps-script/Codigo.gs            planilha de colet
 | `apps-script/Codigo.gs` | Entrega o formulário, busca o aluno na Fila de Ligações, grava no Registro de Entrevistas e administra os códigos. |
 | `apps-script/Formulario.html` | O formulário: HTML, CSS e JavaScript em um arquivo. |
 | `index.html` | Aviso de que o antigo endereço do GitHub Pages foi desativado. |
+| `vercel/` | Link curto na Vercel: `vercel.json` encaminha `/` para o formulário e `/treino` para o modo de treino; `index.html` é a página de reserva. |
 | `docs/previa.png` | Imagem do formulário com dados fictícios. |

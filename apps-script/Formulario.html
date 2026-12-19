@@ -190,7 +190,9 @@ let API_URL = '';
 let MODE = 'carregando';
 const PEDIU_TREINO = !!BOOT.demo || new URLSearchParams(location.search).has('demo');
 const CODE_KEY = 'pq-codigo-acesso';
-const DRAFT_KEY = 'pq-entrevista-rascunho-v2';   // v2: formulário com 6 perguntas
+// O treino guarda o rascunho em outro lugar: um rascunho do aluno fictício nunca aparece numa entrevista de verdade.
+const DRAFT_KEY = PEDIU_TREINO ? 'pq-entrevista-rascunho-treino' : 'pq-entrevista-rascunho-v2';
+const NOME_TREINO = 'Aluna de Exemplo da Silva';
 const store = {
   get(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} },
@@ -490,6 +492,8 @@ function restoreDraft(d) {
 function draftBanner() {
   const raw = store.get(DRAFT_KEY); if (!raw) return;
   let d; try { d = JSON.parse(raw); } catch (e) { return; }
+  // rascunho do aluno fictício gravado antes da separação do treino: não vale numa entrevista de verdade
+  if (!PEDIU_TREINO && d.aluno && d.aluno.nome === NOME_TREINO) { store.del(DRAFT_KEY); return; }
   const quem = d.aluno ? d.aluno.nome + ' (' + d.aluno.id + ')' : 'sem aluno';
   const b = document.createElement('div'); b.className = 'banner draft';
   b.innerHTML = '<span class="sp">Há uma entrevista não salva: <b>' + esc(quem) + '</b>, de ' + new Date(d.at).toLocaleString('pt-BR') + '.</span><button class="btn ghost" type="button" id="dRec">Recuperar</button><button class="btn ghost" type="button" id="dDel">Descartar</button>';
@@ -612,7 +616,7 @@ function entrar() {
 // ---------- modo de treino (só com ?demo no link): aluno fictício, nada é gravado
 const DEMO = {
   carregarListas: () => { USUARIO = { nome: 'Treino', primeiro: '', genero: '' }; return CFG.lists; },
-  buscarAluno: id => ({ encontrado: true, id: id, nome: 'Aluna de Exemplo da Silva', telefone: '(31) 90000-0000', nivel: 'Pós-Graduação', curso: 'Neuropsicopedagogia Institucional e Clínica',
+  buscarAluno: id => ({ encontrado: true, id: id, nome: NOME_TREINO, telefone: '(31) 90000-0000', nivel: 'Pós-Graduação', curso: 'Neuropsicopedagogia Institucional e Clínica',
     area: 'Educação', estrato: 'Pós-Graduação | Educação', certificadora: 'Faculdade Prominas', dataConclusao: '15/03/2026', qtdCursos: '2', uf: 'MG', fuso: 'Mesmo horário', statusFinal: 'Pendente', entrevistaExistente: 0 }),
   salvarEntrevista: p => { window.__ultimoEnvio = p; return { linha: 3, status: p.campos['Consentimento'] === 'Não' ? 'Recusou' : 'Entrevista realizada', entrevistador: 'Treino' }; }
 };
