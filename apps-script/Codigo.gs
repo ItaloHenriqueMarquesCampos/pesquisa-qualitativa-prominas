@@ -324,21 +324,27 @@ function carregarListas_() {
   return out;
 }
 
-/** Busca o aluno na Fila de Ligações pelo ID (ex.: F0001). */
+/** Busca o aluno na Fila de Ligações pelo ID (ex.: F0001 ou F12345). Lê só a coluna de IDs e depois a linha
+ *  achada: com a base completa a Fila passa de 26 mil linhas, e ler a aba inteira a cada busca seria lento. */
 function buscarAluno_(id) {
   id = normalizaId_(id);
   if (!/^[A-Z0-9-]{2,20}$/.test(id)) return { encontrado: false, id: id };
   const ss = planilha_();
-  const v = aba_(ss, ABA_FILA).getDataRange().getDisplayValues();
-  const h = v[0].map(function (x) { return String(x).trim(); });
+  const sh = aba_(ss, ABA_FILA);
+  const nCol = sh.getLastColumn();
+  const h = sh.getRange(1, 1, 1, nCol).getDisplayValues()[0].map(function (x) { return String(x).trim(); });
   const col = function (n) { return h.indexOf(n); };
   const iId = col('ID Fila');
   if (iId < 0) throw erro_('Coluna "ID Fila" não encontrada na Fila de Ligações.', 'CONFIG');
-  for (let r = 1; r < v.length; r++) {
-    if (normalizaId_(v[r][iId]) !== id) continue;
-    const g = function (n) { const c = col(n); return c >= 0 ? v[r][c] : ''; };
+  const ultima = sh.getLastRow();
+  const ids = ultima > 1 ? sh.getRange(2, iId + 1, ultima - 1, 1).getDisplayValues() : [];
+  for (let k = 0; k < ids.length; k++) {
+    if (normalizaId_(ids[k][0]) !== id) continue;
+    const linha = k + 2;
+    const v = sh.getRange(linha, 1, 1, nCol).getDisplayValues()[0];
+    const g = function (n) { const c = col(n); return c >= 0 ? v[c] : ''; };
     return {
-      encontrado: true, id: id, linhaFila: r + 1,
+      encontrado: true, id: id, linhaFila: linha,
       nome: g('Nome'), telefone: g('Telefone'), nivel: g('Nível'), curso: g('Curso'), area: g('Área'),
       estrato: g('Estrato'), certificadora: g('Certificadora'), dataConclusao: g('Data de conclusão'),
       qtdCursos: g('Qtd. cursos concluídos'), uf: g('UF'), fuso: g('Fuso (vs. Brasília)'), statusFinal: g('Status final'),
