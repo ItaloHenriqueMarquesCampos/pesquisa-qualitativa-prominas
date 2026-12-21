@@ -256,7 +256,9 @@ const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julh
 // ---------- roteiro personalizado
 // "sua pós" no roteiro, de acordo com o nível do aluno
 const NIVEL_POS = { 'Pós-Graduação': ['sua pós', 'na sua pós'], 'Graduação': ['sua graduação', 'na sua graduação'],
-  'Segunda Graduação': ['sua segunda graduação', 'na sua segunda graduação'], 'Disciplinas Isoladas': ['seu curso', 'no seu curso'] };
+  'Segunda Graduação': ['sua segunda graduação', 'na sua segunda graduação'], 'Disciplinas Isoladas': ['seu curso', 'no seu curso'],
+  'Extensão': ['seu curso de extensão', 'no seu curso de extensão'], 'Curso Técnico': ['seu curso técnico', 'no seu curso técnico'],
+  'Aperfeiçoamento': ['seu curso de aperfeiçoamento', 'no seu curso de aperfeiçoamento'] };
 function tokens() {
   const a = ALUNO || {};
   const cert = a.certificadora || '';
@@ -276,7 +278,8 @@ function tokens() {
   const eu = u.primeiro || '';
   const artigo = u.genero === 'f' ? 'a ' : (u.genero === 'm' ? 'o ' : '');
   const obrigado = u.genero === 'f' ? 'obrigada' : (u.genero === 'm' ? 'obrigado' : 'obrigado(a)');
-  const np = NIVEL_POS[a.nivel] || ['', ''];
+  // outros níveis (EJA, Nivelamento...): "seu curso"; sem aluno carregado, o roteiro mostra o espaço a preencher
+  const np = NIVEL_POS[a.nivel] || (a.nivel ? ['seu curso', 'no seu curso'] : ['', '']);
   return {
     nome: [nome, 'nome do aluno'], primeiro: [nome.split(/\s+/)[0] || '', 'primeiro nome'], eu: [eu, 'seu nome'],
     oeu: [eu ? artigo + eu : '', 'seu nome'], obrigado: [obrigado, 'obrigado(a)'],
