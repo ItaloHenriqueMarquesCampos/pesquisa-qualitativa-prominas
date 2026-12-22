@@ -27,7 +27,7 @@ const ABA_FILA = 'Fila de Ligações';
 const ABA_REGISTRO = 'Registro de Entrevistas';
 const ABA_LISTAS = 'Listas';
 const LINHA_CABECALHO_REGISTRO = 2;
-const COLUNAS_AUTOMATICAS = ['Nome', 'Nível', 'Curso', 'Área', 'Estrato', 'Certificadora'];
+const COLUNAS_AUTOMATICAS = ['Nome', 'Nível', 'Curso', 'Área', 'Estrato', 'Situação', 'Certificadora'];   // fórmulas que puxam da Fila
 const COLUNAS_ENTREVISTADOR = ['Entrevistador(a)', 'Entrevistadora'];
 const COLUNAS_DATA = ['Data da entrevista'];
 const P1 = '1. Quanto você recomendaria sua pós da UniÚnica a um amigo?';
@@ -346,7 +346,8 @@ function buscarAluno_(id) {
     return {
       encontrado: true, id: id, linhaFila: linha,
       nome: g('Nome'), telefone: g('Telefone'), nivel: g('Nível'), curso: g('Curso'), area: g('Área'),
-      estrato: g('Estrato'), certificadora: g('Certificadora'), dataConclusao: g('Data de conclusão'),
+      estrato: g('Estrato'), situacao: g('Situação'), certificadora: g('Certificadora'), dataConclusao: g('Data de conclusão'),
+      dataMatricula: g('Data de matrícula'),
       qtdCursos: g('Qtd. cursos concluídos'), uf: g('UF'), fuso: g('Fuso (vs. Brasília)'), statusFinal: g('Status final'),
       entrevistaExistente: linhaNoRegistro_(ss, id)
     };
