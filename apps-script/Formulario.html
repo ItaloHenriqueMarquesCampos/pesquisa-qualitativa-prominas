@@ -26,12 +26,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .brand small { display: block; font-weight: 500; font-size: 12px; color: #C9CCF7; letter-spacing: 0; }
 .who { flex: 1; min-width: 0; background: rgba(255,255,255,.08); border-radius: 10px; padding: 7px 12px; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #ECEEF9; }
 .who b { color: #fff; }
-.timer { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
-.timer .t { font-size: 20px; font-weight: 700; min-width: 66px; text-align: right; }
-.timer .tt { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.05; }
-.timer .tp { font-size: 11.5px; font-weight: 600; color: #C9CCF7; min-height: 12px; }
-.timer.pausado .t { color: #F8A71E; }
-.timer.pausado .tp { color: #FFD38A; }
 .btn { border: 0; border-radius: 9px; padding: 9px 16px; font-weight: 700; cursor: pointer; font-size: 14px; }
 .btn.light { background: rgba(255,255,255,.14); color: #fff; }
 .btn.light:hover { background: rgba(255,255,255,.24); }
@@ -98,11 +92,6 @@ select { appearance: auto; }
 .nota .chip input:checked + span.n-high { background: var(--green); border-color: var(--green); }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 input.ro { background: #F4F2FD; border-color: #DFE1F3; color: #0B0B30; font-weight: 700; cursor: default; }
-/* respostas travadas: antes de Iniciar e em pausa */
-input:disabled, select:disabled, textarea:disabled { background: #F1F1F6; border-color: #DADBE8; color: #8A8DA6; cursor: not-allowed; }
-.chip input:disabled + span { cursor: not-allowed; }
-.trava { background: #FFF4DB; color: #5C3B00; border-top: 1px solid #F8D58A; font-size: 13.5px; font-weight: 600; text-align: center; padding: 6px 14px; }
-.trava.pausa { background: #FDE3BD; color: #6B3300; }
 .hint { font-size: 12.5px; color: var(--muted); margin-top: 5px; }
 .grid3 { display: grid; grid-template-columns: 1.2fr 1fr .7fr; gap: 12px; }
 .idline { display: flex; gap: 8px; }
@@ -160,9 +149,8 @@ input:disabled, select:disabled, textarea:disabled { background: #F1F1F6; border
 <header class="top"><div class="in">
   <div class="brand">Entrevista · Pesquisa Qualitativa<small>Grupo Prominas</small></div>
   <div class="who" id="who">Nenhum aluno carregado. Digite o ID Fila abaixo.</div>
-  <div class="timer" id="timerBox"><div class="tt"><span class="t" id="tm">00:00</span><span class="tp" id="tp"></span></div><button class="btn light" id="tmBtn" type="button" disabled title="Busque o aluno pelo ID Fila para liberar o cronômetro.">Iniciar</button></div>
   <button class="btn go" id="saveTop" type="button">Salvar</button>
-</div><div class="trava hidden" id="trava" role="status" aria-live="polite"></div></header>
+</div></header>
 <div class="wrap" id="wrap">
   <div id="banners"></div>
   <div class="colhead"><span>Respostas</span><span>Roteiro · como perguntar</span></div>
@@ -187,7 +175,7 @@ input:disabled, select:disabled, textarea:disabled { background: #F1F1F6; border
 // comentário, porque o Apps Script tira os comentários do HTML que serve. Fora do Apps Script, BOOT fica vazio.
 var PQ_BOOT_FLAGS = '__PQ_BOOT__';
 const BOOT = window.PQ_BOOT || (PQ_BOOT_FLAGS.indexOf('gas') === 0 ? { gas: true, demo: PQ_BOOT_FLAGS.indexOf('demo') > 0 } : {});
-const CFG = {"sections":[{"id":"ident","badge":"","title":"Identificação do aluno","tempo":"antes de ligar","tone":"navy","special":"ident","rows":[{"fields":[],"say":[],"probe":[],"tip":"Digite o ID Fila (por exemplo, F0001 ou só 1): os dados do aluno vêm da Fila de Ligações, aparecem aqui sozinhos e entram no roteiro ao lado. Confira o fuso do aluno. O botão Iniciar, no topo, só libera depois que o aluno aparece aqui: clique nele quando o aluno atender. Use Pausar e Continuar se a conversa for interrompida; o tempo em pausa é contado à parte.","head":"Antes de ligar"}]},{"id":"b1","badge":"1","title":"Abertura e consentimento","tempo":"1 min","tone":"navy","rows":[{"fields":[{"name":"Consentimento","type":"chips","label":"O aluno aceitou participar?","list":"Sim ou Não","required":true}],"say":["Bom dia! Por favor, eu falo com {{nome}}?","{{primeiro}}, tudo bem? Aqui é {{oeu}}, do Grupo Prominas, em nome {{dacert}}, onde você fez {{ocurso}}. Estamos ouvindo alguns alunos para melhorar os cursos. Não é venda e leva uns 5 minutos. Você pode falar agora?","Sua participação é voluntária, você pode pular qualquer pergunta e as opiniões aparecem sem o seu nome. Podemos começar?"],"probe":[],"tip":"Agora não: combine dia e horário e anote na Fila. Outra pessoa atendeu: pergunte o melhor horário, sem dizer o motivo da ligação.","head":null}]},{"id":"perg","badge":"2","title":"Perguntas","tempo":"5 min","tone":"navy","show":"consent","sub":"Na pergunta 1, marque a nota. Nas outras, digite as respostas com as palavras do aluno. Ele pode pular qualquer pergunta.","rows":[{"fields":[{"name":"1. Quanto você recomendaria sua pós da UniÚnica a um amigo?","type":"nota","label":"1. Quanto você recomendaria sua pós da UniÚnica a um amigo? (de 1 a 10)","min":1,"max":10}],"say":["{{primeiro}}, de 1 a 10, quanto você recomendaria {{apos}} da UniÚnica a um amigo?"],"probe":["Por que você diz isso?"],"tip":"Marque a nota que o aluno der, de 1 a 10. Se ele explicar a nota, anote o motivo na pergunta 6, Outros.","head":null},{"fields":[{"name":"2. Hoje, o que mais atrapalha você a avançar no curso?","type":"textarea","label":"2. Hoje, o que mais atrapalha você a avançar no curso?"}],"say":["Hoje, o que mais atrapalha você a avançar no curso?"],"probe":["Pode me dar um exemplo?"],"tip":"Se o aluno já concluiu, pergunte o que mais atrapalhou enquanto estudava.","head":null},{"fields":[{"name":"3. O que faria MAIS diferença na sua pós?","type":"textarea","label":"3. O que faria MAIS diferença na sua pós?"}],"say":["O que faria mais diferença {{napos}}?"],"probe":["Por que isso faria diferença para você?"],"tip":"","head":null},{"fields":[{"name":"4. Como você avalia o material didático (de 0 a 5)?","type":"escala","label":"4. Como você avalia o material didático (de 0 a 5)?","min":0,"max":5}],"say":["Como você avalia o material didático, de 0 a 5?"],"probe":["O que faria essa nota ser maior?"],"tip":"Digite só o número, de 0 a 5. Comentários sobre o material vão na pergunta 6, Outros.","head":null},{"fields":[{"name":"5. Se pudesse mudar UMA coisa na sua pós, o que seria?","type":"textarea","label":"5. Se pudesse mudar UMA coisa na sua pós, o que seria?"}],"say":["Se você pudesse mudar uma coisa {{napos}}, uma só, o que seria?"],"probe":["Por que essa?"],"tip":"","head":null},{"fields":[{"name":"6. Outros","type":"textarea","label":"6. Outros"}],"say":["Tem mais alguma coisa que você queira comentar e que eu não perguntei?"],"probe":[],"tip":"Use também para informações úteis que não couberam nas outras perguntas.","head":null}]},{"id":"fim","badge":"3","title":"Encerramento","tempo":"30 s","tone":"navy","show":"consent","rows":[{"fields":[],"say":["{{primeiro}}, muito {{obrigado}} pelo seu tempo! O que você contou vai ajudar a melhorar os cursos para os próximos alunos. Tenha um ótimo dia!"],"probe":[],"tip":"Se o aluno trouxe um problema (documento, cobrança, acesso), diga que vai repassar à equipe responsável e anote em Outros. Não prometa prazo nem solução.","head":"Diga"}]}],"lists":{"Situação confirmada":["Concluiu","Concluiu e está em outro curso","Cancelou","Trancou","Não reconhece o curso"],"Motivação (categoria)":["Exigência do emprego ou cargo","Plano de carreira ou progressão","Concurso ou processo seletivo","Atualização profissional","Mudança de área","Habilitação para lecionar","Adaptação, dependência ou aproveitamento","Realização pessoal","Outro"],"Escolha da instituição":["Preço ou condições de pagamento","Flexibilidade do EAD","Rapidez para concluir","Credibilidade e reconhecimento MEC","Indicação de conhecido","Já era aluno","Variedade de cursos","Atendimento do consultor","Publicidade","Outro"],"Como conheceu":["Indicação de conhecido","Instagram ou Facebook","Google ou site","YouTube ou TikTok","WhatsApp ou consultor","Já era aluno","Empresa, prefeitura ou parceria","Outro"],"Expectativa atendida":["Superou","Atendeu","Atendeu em parte","Não atendeu"],"Percepção":["Positiva","Mista","Negativa","Não comentou"],"Resultado concreto":["Novo emprego","Promoção ou novo cargo","Aumento de renda","Progressão ou pontos no plano de carreira","Aprovação ou pontos em concurso","Habilitação para nova área ou disciplina","Mais segurança no trabalho","Negócio próprio ou autônomo","Ainda não teve resultado"],"Documento aceito":["Sim, sem problemas","Sim, com dificuldade","Não foi aceito","Ainda não usou","Ainda não recebeu"],"Valeu o investimento":["Sim","Em parte","Não"],"Momento da saída":["Início (primeiro terço)","Meio","Reta final","Não lembra"],"Motivo do cancelamento":["Financeiro","Falta de tempo","Conteúdo abaixo do esperado","Dificuldade com a plataforma","Atendimento ou suporte","Diferente do prometido na matrícula","Saúde ou motivo pessoal","Mudança de objetivo","Foi para outra instituição","Outro"],"Falou com a instituição":["Sim, e foi bem atendido","Sim, mas não resolveu","Não"],"Voltaria a estudar":["Sim","Talvez","Não"],"Pretende outro curso":["Sim, conosco","Sim, em outra instituição","Talvez","Não"],"Sim ou Não":["Sim","Não"],"Temas":["Motivação e escolha","Promessa e expectativa","Conteúdo e material","Plataforma de estudos","Tutoria e professores","Avaliações","Prazos e flexibilidade","Estágio, TCC e práticas","Polo e atividades presenciais","Atendimento e suporte","Financeiro","Certificado, diploma e documentos","Reconhecimento externo","Resultado na carreira","Cancelamento e permanência","Novos cursos e interesses","Outros"],"Sentimento geral":["Muito positivo","Positivo","Neutro","Negativo","Muito negativo"],"Encaminhar para":["Não há pendência","Secretaria e documentos","Financeiro","Certificado ou diploma","Suporte da plataforma","Coordenação acadêmica","Ouvidoria"],"Status da pendência":["Aberta","Encaminhada","Resolvida"],"Resultado da tentativa":["Entrevista realizada","Agendou retorno","Recusou","Não atendeu","Caixa postal","Ocupado ou desligou","Número inválido","Outra pessoa atendeu","Pediu para não ser contatado"],"Status final":["Pendente","Em tentativa","Retorno agendado","Entrevista realizada","Recusou","Sem contato (3 tentativas)","Número inválido","Não contatar","Dado incorreto"],"Entrevistadoras":["Nome da entrevistadora"]},"headers":["ID Fila","Nome","Nível","Curso","Área","Estrato","Certificadora","Data da entrevista","Entrevistador(a)","Tempo em contagem (min)","Tempo em pausa (min)","Tempo total (min)","Consentimento","1. Quanto você recomendaria sua pós da UniÚnica a um amigo?","2. Hoje, o que mais atrapalha você a avançar no curso?","3. O que faria MAIS diferença na sua pós?","4. Como você avalia o material didático (de 0 a 5)?","5. Se pudesse mudar UMA coisa na sua pós, o que seria?","6. Outros"]};
+const CFG = {"sections":[{"id":"ident","badge":"","title":"Identificação do aluno","tempo":"antes de ligar","tone":"navy","special":"ident","rows":[{"fields":[],"say":[],"probe":[],"tip":"Digite o ID Fila (por exemplo, F0001 ou só 1): os dados do aluno vêm da Fila de Ligações, aparecem aqui sozinhos e entram no roteiro ao lado. Confira o fuso do aluno.","head":"Antes de ligar"}]},{"id":"b1","badge":"1","title":"Abertura e consentimento","tempo":"1 min","tone":"navy","rows":[{"fields":[{"name":"Consentimento","type":"chips","label":"O aluno aceitou participar?","list":"Sim ou Não","required":true}],"say":["Bom dia! Por favor, eu falo com {{nome}}?","{{primeiro}}, tudo bem? Aqui é {{oeu}}, do Grupo Prominas, em nome {{dacert}}, onde você fez {{ocurso}}. Estamos ouvindo alguns alunos para melhorar os cursos. Não é venda e leva uns 5 minutos. Você pode falar agora?","Sua participação é voluntária, você pode pular qualquer pergunta e as opiniões aparecem sem o seu nome. Podemos começar?"],"probe":[],"tip":"Agora não: combine dia e horário e anote na Fila. Outra pessoa atendeu: pergunte o melhor horário, sem dizer o motivo da ligação.","head":null}]},{"id":"perg","badge":"2","title":"Perguntas","tempo":"5 min","tone":"navy","show":"consent","sub":"Na pergunta 1, marque a nota. Nas outras, digite as respostas com as palavras do aluno. Ele pode pular qualquer pergunta.","rows":[{"fields":[{"name":"1. Quanto você recomendaria sua pós da UniÚnica a um amigo?","type":"nota","label":"1. Quanto você recomendaria sua pós da UniÚnica a um amigo? (de 1 a 10)","min":1,"max":10}],"say":["{{primeiro}}, de 1 a 10, quanto você recomendaria {{apos}} da UniÚnica a um amigo?"],"probe":["Por que você diz isso?"],"tip":"Marque a nota que o aluno der, de 1 a 10. Se ele explicar a nota, anote o motivo na pergunta 6, Outros.","head":null},{"fields":[{"name":"2. Hoje, o que mais atrapalha você a avançar no curso?","type":"textarea","label":"2. Hoje, o que mais atrapalha você a avançar no curso?"}],"say":["Hoje, o que mais atrapalha você a avançar no curso?"],"probe":["Pode me dar um exemplo?"],"tip":"Se o aluno já concluiu, pergunte o que mais atrapalhou enquanto estudava.","head":null},{"fields":[{"name":"3. O que faria MAIS diferença na sua pós?","type":"textarea","label":"3. O que faria MAIS diferença na sua pós?"}],"say":["O que faria mais diferença {{napos}}?"],"probe":["Por que isso faria diferença para você?"],"tip":"","head":null},{"fields":[{"name":"4. Como você avalia o material didático (de 0 a 5)?","type":"escala","label":"4. Como você avalia o material didático (de 0 a 5)?","min":0,"max":5}],"say":["Como você avalia o material didático, de 0 a 5?"],"probe":["O que faria essa nota ser maior?"],"tip":"Digite só o número, de 0 a 5. Comentários sobre o material vão na pergunta 6, Outros.","head":null},{"fields":[{"name":"5. Se pudesse mudar UMA coisa na sua pós, o que seria?","type":"textarea","label":"5. Se pudesse mudar UMA coisa na sua pós, o que seria?"}],"say":["Se você pudesse mudar uma coisa {{napos}}, uma só, o que seria?"],"probe":["Por que essa?"],"tip":"","head":null},{"fields":[{"name":"6. Outros","type":"textarea","label":"6. Outros"}],"say":["Tem mais alguma coisa que você queira comentar e que eu não perguntei?"],"probe":[],"tip":"Use também para informações úteis que não couberam nas outras perguntas.","head":null}]},{"id":"fim","badge":"3","title":"Encerramento","tempo":"30 s","tone":"navy","show":"consent","rows":[{"fields":[],"say":["{{primeiro}}, muito {{obrigado}} pelo seu tempo! O que você contou vai ajudar a melhorar os cursos para os próximos alunos. Tenha um ótimo dia!"],"probe":[],"tip":"Se o aluno trouxe um problema (documento, cobrança, acesso), diga que vai repassar à equipe responsável e anote em Outros. Não prometa prazo nem solução.","head":"Diga"}]}],"lists":{"Situação confirmada":["Concluiu","Concluiu e está em outro curso","Cancelou","Trancou","Não reconhece o curso"],"Motivação (categoria)":["Exigência do emprego ou cargo","Plano de carreira ou progressão","Concurso ou processo seletivo","Atualização profissional","Mudança de área","Habilitação para lecionar","Adaptação, dependência ou aproveitamento","Realização pessoal","Outro"],"Escolha da instituição":["Preço ou condições de pagamento","Flexibilidade do EAD","Rapidez para concluir","Credibilidade e reconhecimento MEC","Indicação de conhecido","Já era aluno","Variedade de cursos","Atendimento do consultor","Publicidade","Outro"],"Como conheceu":["Indicação de conhecido","Instagram ou Facebook","Google ou site","YouTube ou TikTok","WhatsApp ou consultor","Já era aluno","Empresa, prefeitura ou parceria","Outro"],"Expectativa atendida":["Superou","Atendeu","Atendeu em parte","Não atendeu"],"Percepção":["Positiva","Mista","Negativa","Não comentou"],"Resultado concreto":["Novo emprego","Promoção ou novo cargo","Aumento de renda","Progressão ou pontos no plano de carreira","Aprovação ou pontos em concurso","Habilitação para nova área ou disciplina","Mais segurança no trabalho","Negócio próprio ou autônomo","Ainda não teve resultado"],"Documento aceito":["Sim, sem problemas","Sim, com dificuldade","Não foi aceito","Ainda não usou","Ainda não recebeu"],"Valeu o investimento":["Sim","Em parte","Não"],"Momento da saída":["Início (primeiro terço)","Meio","Reta final","Não lembra"],"Motivo do cancelamento":["Financeiro","Falta de tempo","Conteúdo abaixo do esperado","Dificuldade com a plataforma","Atendimento ou suporte","Diferente do prometido na matrícula","Saúde ou motivo pessoal","Mudança de objetivo","Foi para outra instituição","Outro"],"Falou com a instituição":["Sim, e foi bem atendido","Sim, mas não resolveu","Não"],"Voltaria a estudar":["Sim","Talvez","Não"],"Pretende outro curso":["Sim, conosco","Sim, em outra instituição","Talvez","Não"],"Sim ou Não":["Sim","Não"],"Temas":["Motivação e escolha","Promessa e expectativa","Conteúdo e material","Plataforma de estudos","Tutoria e professores","Avaliações","Prazos e flexibilidade","Estágio, TCC e práticas","Polo e atividades presenciais","Atendimento e suporte","Financeiro","Certificado, diploma e documentos","Reconhecimento externo","Resultado na carreira","Cancelamento e permanência","Novos cursos e interesses","Outros"],"Sentimento geral":["Muito positivo","Positivo","Neutro","Negativo","Muito negativo"],"Encaminhar para":["Não há pendência","Secretaria e documentos","Financeiro","Certificado ou diploma","Suporte da plataforma","Coordenação acadêmica","Ouvidoria"],"Status da pendência":["Aberta","Encaminhada","Resolvida"],"Resultado da tentativa":["Entrevista realizada","Agendou retorno","Recusou","Não atendeu","Caixa postal","Ocupado ou desligou","Número inválido","Outra pessoa atendeu","Pediu para não ser contatado"],"Status final":["Pendente","Em tentativa","Retorno agendado","Entrevista realizada","Recusou","Sem contato (3 tentativas)","Número inválido","Não contatar","Dado incorreto"],"Entrevistadoras":["Nome da entrevistadora"]},"headers":["ID Fila","Nome","Nível","Curso","Área","Estrato","Certificadora","Data da entrevista","Entrevistador(a)","Consentimento","1. Quanto você recomendaria sua pós da UniÚnica a um amigo?","2. Hoje, o que mais atrapalha você a avançar no curso?","3. O que faria MAIS diferença na sua pós?","4. Como você avalia o material didático (de 0 a 5)?","5. Se pudesse mudar UMA coisa na sua pós, o que seria?","6. Outros"]};
 // O endereço da API vem do config.js, lido de novo a cada visita (sem cache: veja carregarConfig).
 // MODE: 'gas' (servido pelo Apps Script) · 'api' (página estática + API por POST) · 'demo' (treino, só com ?demo no link)
 // · 'semapi' (página estática sem endereço da API: nada funciona, com aviso)
@@ -208,8 +196,6 @@ let CODIGO = '';
 let PLANILHA = null;
 let ALUNO = null;
 let USUARIO = null;   // quem entrou: { nome, primeiro, genero }, vem do código de acesso
-// cronômetro: acc = tempo em contagem (ms), pausas = tempo em pausa já encerrado (ms), pausaIni = início da pausa em curso
-let timer = { start: null, acc: 0, pausas: 0, pausaIni: null, iniciado: false, h: null };
 const FIELDS = [];
 CFG.sections.forEach(s => (s.rows || []).forEach(r => r.fields.forEach(f => FIELDS.push(Object.assign({ section: s.id }, f)))));
 
@@ -359,7 +345,7 @@ function identHTML() {
 function render() {
   let html = '';
   CFG.sections.forEach(s => {
-    html += '<section class="sec' + (s.special === 'ident' ? ' sec-ident' : '') + '" id="sec_' + s.id + '" data-show="' + (s.show || '') + '"><div class="sec-h ' + (s.tone || '') + '">' +
+    html += '<section class="sec" id="sec_' + s.id + '" data-show="' + (s.show || '') + '"><div class="sec-h ' + (s.tone || '') + '">' +
       (s.badge ? '<span class="b">' + esc(s.badge) + '</span>' : '') + '<span class="ttl">' + esc(s.title) + '</span><span class="pill">' + esc(s.tempo) + '</span></div>' +
       (s.sub ? '<div class="sec-sub">' + esc(s.sub) + '</div>' : '');
     (s.rows || []).forEach((r, i) => {
@@ -404,12 +390,10 @@ function aplicarAluno(a) {
   $('#alunoBox').innerHTML = a ? alunoCard(a) : '';
   $('#who').innerHTML = a ? '<b>' + esc(a.nome) + '</b> · ' + esc(a.id) + ' · ' + esc(a.nivel) + ' · ' + esc(a.area) : 'Nenhum aluno carregado. Digite o ID Fila abaixo.';
   refreshScripts();
-  atualizarBotaoTimer();
 }
 function aplicarUsuario() {
   if ($('#f_entrevistador')) $('#f_entrevistador').value = USUARIO ? USUARIO.nome : '';
   refreshScripts();
-  atualizarBotaoTimer();
 }
 // IDs da Fila têm o formato F0001 e, a partir de 10.000, F12345. Aceita também "1", "0001", "f12" e espaços:
 // tudo vira F0001, F0012...
@@ -441,79 +425,16 @@ function buscar(auto) {
   });
 }
 
-// ---------- cronômetro
-// Iniciar só fica ativo com o aluno carregado (identificação completa). Pausar e Continuar somam o
-// tempo em contagem e o tempo em pausa separadamente. Uma pausa ainda aberta na hora de salvar não conta.
-function mmss(ms) { const s = Math.floor(ms / 1000); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
-function tempoAtivo() { return timer.acc + (timer.start ? Date.now() - timer.start : 0); }
-function tempoPausa() { return timer.pausas + (timer.pausaIni ? Date.now() - timer.pausaIni : 0); }
-function podeIniciar() { return !!(ALUNO && USUARIO && $('#f_data') && $('#f_data').value); }
-function atualizarBotaoTimer() {
-  const b = $('#tmBtn'); if (!b) return;
-  if (!timer.iniciado) {
-    b.textContent = 'Iniciar'; b.disabled = !podeIniciar();
-    b.title = b.disabled ? 'Busque o aluno pelo ID Fila para liberar o cronômetro.' : 'Começar a contar o tempo da entrevista';
-  } else { b.disabled = false; b.textContent = timer.start ? 'Pausar' : 'Continuar'; b.title = ''; }
-  $('#timerBox').classList.toggle('pausado', timer.iniciado && !timer.start);
-  aplicarTrava();
-}
-// As respostas só ficam liberadas com o cronômetro contando. Antes de Iniciar, só a identificação do aluno pode ser
-// preenchida; em pausa, nada pode ser digitado (nem o ID nem a data) até clicar em Continuar.
-function estadoTimer() { return !timer.iniciado ? 'parado' : (timer.start ? 'contando' : 'pausado'); }
-function aplicarTrava() {
-  const est = estadoTimer();
-  $$('#app .sec').forEach(sec => {
-    const trava = est === 'pausado' || (est === 'parado' && !sec.classList.contains('sec-ident'));
-    sec.classList.toggle('travada', trava);
-    $$('input, textarea, select, button', sec).forEach(el => { if (el.id !== 'f_entrevistador') el.disabled = trava; });
-  });
-  const t = $('#trava'); if (!t) return;
-  const naTela = !!$('#app .sec .fld');   // formulário montado (e não a tela de “Entrevista salva”)
-  let msg = '';
-  if (naTela && est === 'parado') msg = ALUNO ? 'Clique em Iniciar quando o aluno atender: as respostas só liberam com o cronômetro contando.' : 'Busque o aluno pelo ID Fila e clique em Iniciar para liberar as respostas.';
-  else if (naTela && est === 'pausado') msg = 'Cronômetro em pausa: o formulário não deixa digitar. Clique em Continuar para voltar.';
-  t.textContent = msg; t.classList.toggle('hidden', !msg); t.classList.toggle('pausa', est === 'pausado');
-}
-function tick() {
-  $('#tm').textContent = mmss(tempoAtivo());
-  const p = tempoPausa();
-  $('#tp').textContent = timer.pausaIni ? 'em pausa ' + mmss(p) : (p >= 1000 ? 'pausa ' + mmss(p) : '');
-}
-function toggleTimer() {
-  const agora = Date.now();
-  if (!timer.iniciado) { if (!podeIniciar()) { atualizarBotaoTimer(); return; } timer.iniciado = true; timer.start = agora; }
-  else if (timer.start) { timer.acc += agora - timer.start; timer.start = null; timer.pausaIni = agora; }
-  else { if (timer.pausaIni) { timer.pausas += agora - timer.pausaIni; timer.pausaIni = null; } timer.start = agora; }
-  clearInterval(timer.h); timer.h = setInterval(tick, 500);
-  tick(); atualizarBotaoTimer(); saveDraft();
-}
-function pararTimer() {
-  if (timer.start) { timer.acc += Date.now() - timer.start; timer.start = null; }
-  timer.pausaIni = null; clearInterval(timer.h); tick(); atualizarBotaoTimer();
-}
-function zerarTimer() {
-  clearInterval(timer.h);
-  timer = { start: null, acc: 0, pausas: 0, pausaIni: null, iniciado: false, h: null };
-  tick(); atualizarBotaoTimer();
-}
-// minutos com 1 casa decimal; null se o cronômetro não foi usado
-function tempos() {
-  if (!timer.iniciado) return null;
-  const r = ms => Math.round(ms / 6000) / 10;
-  const c = r(tempoAtivo()), p = r(timer.pausas);
-  return { contagem: c, pausa: p, total: Math.round((c + p) * 10) / 10 };
-}
 
 // ---------- rascunho
 let draftT = null;
 function snapshot() {
   const v = {}; FIELDS.forEach(f => { v[f.name] = getVal(f); });
-  return { aluno: ALUNO, id: $('#f_id') ? $('#f_id').value : '', v: v, data: $('#f_data').value, iniciado: timer.iniciado, acc: tempoAtivo(), pausas: tempoPausa(), at: Date.now() };
+  return { aluno: ALUNO, id: $('#f_id') ? $('#f_id').value : '', v: v, data: $('#f_data').value, at: Date.now() };
 }
 function saveDraft() { clearTimeout(draftT); draftT = setTimeout(() => { if (!$('#f_data')) return; if (ALUNO || FIELDS.some(f => getVal(f))) store.set(DRAFT_KEY, JSON.stringify(snapshot())); }, 500); }
 function restoreDraft(d) {
   $('#f_id').value = d.id || ''; $('#f_data').value = d.data || hoje();
-  zerarTimer(); timer.iniciado = !!d.iniciado; timer.acc = d.acc || 0; timer.pausas = d.pausas || 0; tick();
   FIELDS.forEach(f => setVal(f, d.v ? d.v[f.name] : ''));
   aplicarAluno(d.aluno || null); visibility();
 }
@@ -563,32 +484,22 @@ function validar() {
 function payload() {
   const campos = {};
   FIELDS.forEach(f => { const el = document.getElementById(slug(f.name)); campos[f.name] = isShown(el) ? getVal(f) : ''; });
-  campos['Data da entrevista'] = $('#f_data').value;
-  const t = tempos();   // o nome de quem entrevista é gravado pelo servidor, a partir do código de acesso
-  campos['Tempo em contagem (min)'] = t ? String(t.contagem) : '';
-  campos['Tempo em pausa (min)'] = t ? String(t.pausa) : '';
-  campos['Tempo total (min)'] = t ? String(t.total) : '';
+  campos['Data da entrevista'] = $('#f_data').value;   // o nome de quem entrevista é gravado pelo servidor, a partir do código de acesso
   return { id: ALUNO ? ALUNO.id : '', campos: campos };
 }
 function salvar() {
-  if (!validar()) {
-    const est = estadoTimer();
-    const extra = est === 'parado' ? ' Clique em Iniciar, no topo, para liberar as respostas.' : est === 'pausado' ? ' O cronômetro está em pausa: clique em Continuar para corrigir.' : '';
-    $('#footMsg').innerHTML = '<span style="color:var(--red);font-weight:600">Revise os campos marcados em vermelho.' + extra + '</span>'; return;
-  }
+  if (!validar()) { $('#footMsg').innerHTML = '<span style="color:var(--red);font-weight:600">Revise os campos marcados em vermelho.</span>'; return; }
   const p = payload();
   $('#saveBtn').disabled = true; $('#saveTop').disabled = true;
   $('#saveBtn').innerHTML = '<span class="spin"></span>Salvando…';
   call('salvarEntrevista', p).then(r => {
     clearTimeout(draftT); store.del(DRAFT_KEY);
-    pararTimer(); $('#tmBtn').disabled = true;
     $('#foot').classList.add('hidden');
     $('#app').innerHTML = '<div class="done"><div class="big">✓</div><h2>Entrevista salva</h2><p>' + esc(ALUNO.nome) + ' (' + esc(ALUNO.id) + ') foi gravado na <b>linha ' + esc(r.linha) + '</b> da aba Registro de Entrevistas.</p>' +
       '<p>Status na Fila de Ligações: <b>' + esc(r.status) + '</b>.' + (r.entrevistador ? ' Entrevistador(a): <b>' + esc(r.entrevistador) + '</b>.' : '') + '</p><p style="color:var(--muted);font-size:14px">Lembre de marcar “Status (Contato realizado)” na planilha Concluintes Unificado.</p>' +
       '<button class="btn primary" type="button" id="novaBtn">Nova entrevista</button></div>';
     $('.colhead').classList.add('hidden');
     $('#novaBtn').onclick = novaEntrevista;
-    aplicarTrava();
     window.scrollTo(0, 0);
   }).catch(e => {
     $('#saveBtn').disabled = false; $('#saveTop').disabled = false; $('#saveBtn').textContent = 'Salvar entrevista na planilha';
@@ -597,7 +508,7 @@ function salvar() {
   });
 }
 function novaEntrevista() {
-  ALUNO = null; zerarTimer();
+  ALUNO = null;
   $('#foot').classList.remove('hidden'); $('.colhead').classList.remove('hidden');
   $('#saveBtn').disabled = false; $('#saveTop').disabled = false; $('#saveBtn').textContent = 'Salvar entrevista na planilha';
   $('#footMsg').textContent = 'As respostas vão para a aba Registro de Entrevistas da planilha de coleta.';
@@ -616,7 +527,6 @@ function bind() {
     else if (/^F[1-9]\d{3}$/i.test(v)) buscaT = setTimeout(() => buscar(true), 1500);
   });
   $('#f_id').addEventListener('change', () => buscar(true));
-  $('#f_data').addEventListener('change', atualizarBotaoTimer);
 }
 function bindOnce() {
   $('#app').addEventListener('change', e => { limparErro(e.target); visibility(); saveDraft(); });
@@ -690,7 +600,6 @@ function iniciar(url) {
 }
 document.addEventListener('DOMContentLoaded', () => {
   $('#loginForm').addEventListener('submit', ev => { ev.preventDefault(); CODIGO = normCodigo($('#codigoInput').value); if (!CODIGO) { mostrarLogin('Digite o código de acesso.'); return; } entrar(); });
-  $('#tmBtn').onclick = toggleTimer;
   bindOnce();
   $('#saveBtn').onclick = salvar; $('#saveTop').onclick = salvar;
   let limparT = null;

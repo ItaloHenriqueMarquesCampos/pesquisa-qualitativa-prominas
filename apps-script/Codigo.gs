@@ -32,10 +32,10 @@ const COLUNAS_ENTREVISTADOR = ['Entrevistador(a)', 'Entrevistadora'];
 const COLUNAS_DATA = ['Data da entrevista'];
 const P1 = '1. Quanto você recomendaria sua pós da UniÚnica a um amigo?';
 const P4 = '4. Como você avalia o material didático (de 0 a 5)?';
-const COLUNAS_NUMERO = ['Tempo em contagem (min)', 'Tempo em pausa (min)', 'Tempo total (min)', P1, P4];
+const COLUNAS_NUMERO = [P1, P4];
 const COLUNAS_INTEIRAS = [P1];   // nota marcada em botões: só número inteiro
 // Faixa aceita nas colunas numéricas. Fora dela (ou se não for número), a entrevista não é gravada.
-const FAIXAS = { 'Tempo em contagem (min)': [0, 600], 'Tempo em pausa (min)': [0, 600], 'Tempo total (min)': [0, 1200] };
+const FAIXAS = {};
 FAIXAS[P1] = [1, 10];
 FAIXAS[P4] = [0, 5];
 const TAMANHO_MAXIMO_TEXTO = 5000;

@@ -16,7 +16,6 @@ apps-script/Formulario.html + apps-script/Codigo.gs            planilha de colet
 - O próprio Apps Script entrega o formulário e grava as respostas. O antigo endereço do GitHub Pages foi desativado (`index.html` mostra só um aviso).
 - **Cada pessoa da equipe tem um código de acesso próprio.** Ao entrar, o nome do entrevistador aparece sozinho no formulário, sem poder ser editado, e é gravado pelo servidor na coluna **Entrevistador(a)** do Registro.
 - Ao digitar o **ID Fila** (por exemplo, `F0001`, `F12345` ou só `1`), os dados do aluno vêm da aba Fila de Ligações e aparecem sozinhos no formulário e no roteiro. A busca lê só a coluna de IDs, então continua rápida com a base completa na Fila.
-- **Cronômetro no topo da tela:** o botão **Iniciar** só libera depois que o aluno é carregado, e as respostas só liberam depois de clicar em Iniciar. **Pausar** e **Continuar** separam o tempo de conversa do tempo parado; em pausa, o formulário não deixa digitar nada. Ao salvar, o Registro recebe o tempo em contagem, o tempo em pausa e o tempo total, em minutos.
 - O roteiro tem a abertura com o consentimento, 6 perguntas e o encerramento. A pergunta 1 é uma nota de 1 a 10, marcada em botões; nas outras, a resposta é digitada. Se o aluno não aceitar participar, as perguntas somem e a Fila fica como Recusou.
 - A pergunta 1 só aceita nota inteira de 1 a 10 e a pergunta 4 (material didático) só aceita número de 0 a 5, no formulário e na API.
 - A aba **Dashboard** da planilha mostra os indicadores das respostas e de cada entrevistador(a).
