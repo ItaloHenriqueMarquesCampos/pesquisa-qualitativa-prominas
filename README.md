@@ -15,11 +15,13 @@ apps-script/Formulario.html + apps-script/Codigo.gs            planilha de colet
 
 - O próprio Apps Script entrega o formulário e grava as respostas. O antigo endereço do GitHub Pages foi desativado (`index.html` mostra só um aviso).
 - **Cada pessoa da equipe tem um código de acesso próprio.** Ao entrar, o nome do entrevistador aparece sozinho no formulário, sem poder ser editado, e é gravado pelo servidor na coluna **Entrevistador(a)** do Registro.
-- Ao digitar o **ID Fila** (por exemplo, `F0001`, `F12345` ou só `1`), os dados do aluno vêm da aba Fila de Ligações e aparecem sozinhos no formulário e no roteiro. A busca lê só a coluna de IDs, então continua rápida com a base completa na Fila.
+- Ao digitar o **ID Fila** (por exemplo, `F0001`, `F12345` ou só `1`), os dados do aluno vêm da aba Fila de Ligações e aparecem sozinhos no formulário e no roteiro. A busca procura o ID dentro da própria planilha e lê só a linha do aluno, então continua rápida com dezenas de milhares de linhas na Fila.
 - A Fila tem os alunos que concluíram curso e os que estão cursando. A ficha mostra a **Situação** (Concluiu, Cursando ou Concluiu e cursando) e, para quem está cursando, a data de matrícula; o roteiro diz "onde você faz o curso" para quem está cursando e "onde você fez" para quem concluiu.
 - O roteiro tem a abertura com o consentimento, 6 perguntas e o encerramento. A pergunta 1 é uma nota de 1 a 10, marcada em botões; nas outras, a resposta é digitada. Se o aluno não aceitar participar, as perguntas somem e a Fila fica como Recusou.
+- Quando o aluno não aceita participar, aparecem duas mensagens prontas para o WhatsApp dele (**Mensagem 1 · Não consegui contato** e **Mensagem 2 · Envio do link da pesquisa**), já com o primeiro nome do aluno e o de quem entrevista. O texto pode ser editado antes de enviar, e o botão **Abrir no WhatsApp** abre a conversa do aluno com a mensagem pronta. As mensagens não vão para o Registro.
 - A pergunta 1 só aceita nota inteira de 1 a 10 e a pergunta 4 (material didático) só aceita número de 0 a 5, no formulário e na API.
 - A aba **Dashboard** da planilha mostra os indicadores das respostas e de cada entrevistador(a).
+- **Planilha lenta:** o login não abre a planilha (o código fica nas propriedades do script e as listas, numa cópia renovada a cada 30 minutos), então entrar funciona mesmo quando a planilha demora. Na busca e na gravação, o formulário avisa quando a planilha está demorando e, se ela travar, mostra "planilha sobrecarregada" em vez de deixar pedidos se acumularem. Evite apagar ou ordenar milhares de linhas da Fila de uma vez: isso pode deixar a planilha travada por vários minutos.
 
 ## Instalação e atualização
 

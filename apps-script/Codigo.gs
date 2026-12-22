@@ -39,6 +39,13 @@ const FAIXAS = {};
 FAIXAS[P1] = [1, 10];
 FAIXAS[P4] = [0, 5];
 const TAMANHO_MAXIMO_TEXTO = 5000;
+// Desempenho (22/12): a Fila tem dezenas de milhares de linhas e a planilha às vezes demora minutos para abrir no servidor.
+// Entrar não abre a planilha (usa a cópia da aba Listas guardada no script); a cópia é renovada a cada 30 min numa busca ou gravação.
+const LISTAS_VALIDADE_MS = 30 * 60 * 1000;
+// Pedidos esperando a planilha ao mesmo tempo. Acima disso, a API avisa na hora em vez de acumular pedidos presos
+// (cada um pode ficar até 6 min esperando e, juntos, causam "Muitos pedidos simultâneos").
+const LIMITE_PEDIDOS_SIMULTANEOS = 8;
+const PEDIDO_TRAVADO_MS = 380000;   // um pedido do App da Web dura no máximo 6 min
 
 // Equipe da pesquisa. genero: 'f' ou 'm' (artigo no roteiro: "Aqui é a Liliane", "Aqui é o Elvio").
 // primeiro: nome falado no roteiro; vazio = o roteiro pede para a pessoa dizer o próprio nome.
@@ -59,6 +66,7 @@ function configurar() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   if (!ss) throw new Error('Abra o Apps Script pela planilha de coleta (Extensões > Apps Script) e rode de novo.');
   PropertiesService.getScriptProperties().setProperty('PLANILHA_ID', ss.getId());
+  PropertiesService.getScriptProperties().setProperty('PLANILHA_NOME', ss.getName());
   Logger.log('Planilha de respostas: ' + ss.getName() + ' — ' + ss.getUrl());
   Logger.log('Formulário: ' + FORMULARIO_URL);
   return criarCodigosIndividuais();
@@ -238,15 +246,66 @@ function doPost(e) {
 }
 
 function processar_(req) {
+  const t0 = Date.now();
+  const acao = String((req && req.acao) || '');
   try {
     const usuario = verificarCodigo_(req.codigo);
-    if (req.acao === 'entrar') return { ok: true, dados: { listas: carregarListas_(), planilha: dadosPlanilha_(), usuario: publico_(usuario) } };
-    if (req.acao === 'buscar') return { ok: true, dados: buscarAluno_(req.id) };
-    if (req.acao === 'salvar') return { ok: true, dados: salvarEntrevista_(req, usuario) };
+    // Entrar não abre a planilha: o código está nas propriedades do script e as listas, numa cópia guardada.
+    // Assim o login responde na hora, mesmo quando a planilha está lenta.
+    if (acao === 'entrar') return { ok: true, dados: { listas: listasGuardadas_(), planilha: dadosPlanilha_(), usuario: publico_(usuario) } };
+    if (acao === 'buscar') return { ok: true, dados: comPlanilha_(function (ss) { return buscarAluno_(req.id, ss); }) };
+    if (acao === 'salvar') return { ok: true, dados: comPlanilha_(function (ss) { return salvarEntrevista_(req, usuario, ss); }) };
     return { ok: false, erro: 'Ação desconhecida.', tipo: 'REQUISICAO' };
   } catch (err) {
-    return { ok: false, erro: (err && err.message) || String(err), tipo: (err && err.tipo) || 'ERRO' };
+    const lenta = planilhaSobrecarregada_(err);
+    return { ok: false, erro: mensagemDeErro_(err), tipo: (err && err.tipo) || (lenta ? 'OCUPADA' : 'ERRO') };
+  } finally {
+    console.log('api ' + (acao || '?') + ': ' + (Date.now() - t0) + ' ms');   // tempo de cada pedido, no registro de Execuções
   }
+}
+
+/** Erros do Google quando a planilha não responde a tempo (muitos pedidos, tempo esgotado, serviço indisponível). */
+function planilhaSobrecarregada_(err) {
+  const m = (err && err.message) || String(err);
+  return /simult|too many|Service Spreadsheets|Servi[cç]o Planilhas|timed out|tempo limite|Exceeded maximum|m[aá]ximo de execu|unavailable|indispon[ií]vel|Lock timeout|bloqueio/i.test(m);
+}
+
+function mensagemDeErro_(err) {
+  const m = (err && err.message) || String(err);
+  if (err && err.tipo) return m;
+  if (/Lock timeout|bloqueio/i.test(m)) return 'Outra entrevista está sendo gravada agora e a planilha está lenta. Espere 1 minuto e clique em Salvar de novo.';
+  if (planilhaSobrecarregada_(err)) return 'A planilha de coleta está sobrecarregada e não respondeu a tempo. Espere 2 ou 3 minutos e tente de novo (' + m + ').';
+  return m;
+}
+
+/** Abre a planilha para uma busca ou gravação, sem deixar pedidos se acumularem quando ela está travada. */
+function comPlanilha_(fn) {
+  const cache = CacheService.getScriptCache();
+  const abertos = pedidosAbertos_(cache);
+  if (abertos.length >= LIMITE_PEDIDOS_SIMULTANEOS) {
+    throw erro_('A planilha de coleta está sobrecarregada: outros pedidos ainda esperam por ela. Espere 2 ou 3 minutos e tente de novo.', 'OCUPADA');
+  }
+  const marca = { t: Date.now(), k: Utilities.getUuid().slice(0, 8) };
+  abertos.push(marca);
+  cache.put('PEDIDOS_ABERTOS', JSON.stringify(abertos), 600);
+  try {
+    const ss = planilha_();
+    const resultado = fn(ss);
+    try { guardarListas_(ss); } catch (e) { console.log('Listas não renovadas: ' + e.message); }
+    return resultado;
+  } finally {
+    try {
+      cache.put('PEDIDOS_ABERTOS', JSON.stringify(pedidosAbertos_(cache).filter(function (x) { return x.k !== marca.k; })), 600);
+    } catch (e) { /* o aviso de sobrecarga é só uma proteção: um erro aqui não muda o resultado */ }
+  }
+}
+
+/** Pedidos que ainda esperam a planilha. Os de pedidos derrubados pelo limite de 6 min saem sozinhos depois desse tempo. */
+function pedidosAbertos_(cache) {
+  let l = [];
+  try { l = JSON.parse(cache.get('PEDIDOS_ABERTOS') || '[]'); } catch (e) { l = []; }
+  const agora = Date.now();
+  return (Array.isArray(l) ? l : []).filter(function (x) { return x && typeof x.t === 'number' && agora - x.t < PEDIDO_TRAVADO_MS; });
 }
 
 function json_(obj) {
@@ -301,14 +360,37 @@ function normalizaId_(id) {
   return String(id == null ? '' : id).trim().toUpperCase();
 }
 
+/** Nome e link da planilha de coleta, sem abrir a planilha (o nome fica guardado nas propriedades do script). */
 function dadosPlanilha_() {
-  const ss = planilha_();
-  return { nome: ss.getName(), url: ss.getUrl() };
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('PLANILHA_ID');
+  return { nome: props.getProperty('PLANILHA_NOME') || 'planilha de coleta', url: id ? 'https://docs.google.com/spreadsheets/d/' + id + '/edit' : '' };
+}
+
+/** Cópia guardada das listas (aba Listas). Vazia antes da primeira busca: o formulário usa então as listas que já traz. */
+function listasGuardadas_() {
+  const raw = PropertiesService.getScriptProperties().getProperty('LISTAS') || CacheService.getScriptCache().get('LISTAS');
+  if (!raw) return {};
+  try { const d = JSON.parse(raw); return (d && d.listas) || {}; } catch (e) { return {}; }
+}
+
+/** Renova a cópia das listas e o nome da planilha a cada 30 min, aproveitando uma busca ou gravação. */
+function guardarListas_(ss) {
+  const props = PropertiesService.getScriptProperties();
+  const cache = CacheService.getScriptCache();
+  let d = null;
+  try { d = JSON.parse(props.getProperty('LISTAS') || cache.get('LISTAS') || 'null'); } catch (e) { d = null; }
+  if (d && typeof d.em === 'number' && Date.now() - d.em < LISTAS_VALIDADE_MS) return;
+  const txt = JSON.stringify({ em: Date.now(), listas: carregarListas_(ss) });
+  const bytes = encodeURIComponent(txt).replace(/%[0-9A-F]{2}/gi, 'x').length;
+  if (bytes < 8500) { props.setProperty('LISTAS', txt); cache.remove('LISTAS'); }   // propriedade: até 9 KB por valor
+  else { props.deleteProperty('LISTAS'); cache.put('LISTAS', txt, 21600); }
+  props.setProperty('PLANILHA_NOME', ss.getName());
 }
 
 /** Opções das listas suspensas (aba Listas). */
-function carregarListas_() {
-  const v = aba_(planilha_(), ABA_LISTAS).getDataRange().getDisplayValues();
+function carregarListas_(ss) {
+  const v = aba_(ss || planilha_(), ABA_LISTAS).getDataRange().getDisplayValues();
   const out = {};
   if (!v.length) return out;
   v[0].forEach(function (titulo, c) {
@@ -324,12 +406,13 @@ function carregarListas_() {
   return out;
 }
 
-/** Busca o aluno na Fila de Ligações pelo ID (ex.: F0001 ou F12345). Lê só a coluna de IDs e depois a linha
- *  achada: com a base completa a Fila passa de 26 mil linhas, e ler a aba inteira a cada busca seria lento. */
-function buscarAluno_(id) {
+/** Busca o aluno na Fila de Ligações pelo ID (ex.: F0001 ou F12345). A procura acontece dentro da planilha
+ *  (TextFinder na coluna de IDs) e só a linha achada é lida: a Fila tem dezenas de milhares de linhas, e trazer a
+ *  coluna inteira para o script a cada busca deixava tudo mais lento. */
+function buscarAluno_(id, ss) {
   id = normalizaId_(id);
   if (!/^[A-Z0-9-]{2,20}$/.test(id)) return { encontrado: false, id: id };
-  const ss = planilha_();
+  ss = ss || planilha_();
   const sh = aba_(ss, ABA_FILA);
   const nCol = sh.getLastColumn();
   const h = sh.getRange(1, 1, 1, nCol).getDisplayValues()[0].map(function (x) { return String(x).trim(); });
@@ -337,22 +420,24 @@ function buscarAluno_(id) {
   const iId = col('ID Fila');
   if (iId < 0) throw erro_('Coluna "ID Fila" não encontrada na Fila de Ligações.', 'CONFIG');
   const ultima = sh.getLastRow();
-  const ids = ultima > 1 ? sh.getRange(2, iId + 1, ultima - 1, 1).getDisplayValues() : [];
-  for (let k = 0; k < ids.length; k++) {
-    if (normalizaId_(ids[k][0]) !== id) continue;
-    const linha = k + 2;
-    const v = sh.getRange(linha, 1, 1, nCol).getDisplayValues()[0];
-    const g = function (n) { const c = col(n); return c >= 0 ? v[c] : ''; };
-    return {
-      encontrado: true, id: id, linhaFila: linha,
-      nome: g('Nome'), telefone: g('Telefone'), nivel: g('Nível'), curso: g('Curso'), area: g('Área'),
-      estrato: g('Estrato'), situacao: g('Situação'), certificadora: g('Certificadora'), dataConclusao: g('Data de conclusão'),
-      dataMatricula: g('Data de matrícula'),
-      qtdCursos: g('Qtd. cursos concluídos'), uf: g('UF'), fuso: g('Fuso (vs. Brasília)'), statusFinal: g('Status final'),
-      entrevistaExistente: linhaNoRegistro_(ss, id)
-    };
-  }
-  return { encontrado: false, id: id };
+  if (ultima < 2) return { encontrado: false, id: id };
+  const coluna = sh.getRange(2, iId + 1, ultima - 1, 1);
+  // o ID tem só letras, números e hífen (conferido acima): também acha uma célula com espaço antes ou depois
+  const achada = coluna.createTextFinder(id).matchCase(false).matchEntireCell(true).findNext() ||
+    coluna.createTextFinder('^\\s*' + id + '\\s*$').useRegularExpression(true).matchCase(false).findNext();
+  if (!achada) return { encontrado: false, id: id };
+  const linha = achada.getRow();
+  const v = sh.getRange(linha, 1, 1, nCol).getDisplayValues()[0];
+  if (normalizaId_(v[iId]) !== id) return { encontrado: false, id: id };
+  const g = function (n) { const c = col(n); return c >= 0 ? v[c] : ''; };
+  return {
+    encontrado: true, id: id, linhaFila: linha,
+    nome: g('Nome'), telefone: g('Telefone'), nivel: g('Nível'), curso: g('Curso'), area: g('Área'),
+    estrato: g('Estrato'), situacao: g('Situação'), certificadora: g('Certificadora'), dataConclusao: g('Data de conclusão'),
+    dataMatricula: g('Data de matrícula'),
+    qtdCursos: g('Qtd. cursos concluídos'), uf: g('UF'), fuso: g('Fuso (vs. Brasília)'), statusFinal: g('Status final'),
+    entrevistaExistente: linhaNoRegistro_(ss, id)
+  };
 }
 
 function linhaNoRegistro_(ss, id) {
@@ -410,14 +495,14 @@ function valorCelula_(nome, valor) {
 
 /** Grava uma entrevista. req = { id: 'F0001', campos: { 'Nome da coluna no Registro': valor } }.
  *  O nome do entrevistador vem do código de acesso, não do formulário. */
-function salvarEntrevista_(req, usuario) {
+function salvarEntrevista_(req, usuario, ss) {
   const lock = LockService.getScriptLock();
   lock.waitLock(30000);
   try {
-    const ss = planilha_();
+    ss = ss || planilha_();
     const id = normalizaId_(req && req.id);
     if (!id) throw erro_('Informe o ID Fila.', 'DADOS');
-    const aluno = buscarAluno_(id);
+    const aluno = buscarAluno_(id, ss);
     if (!aluno.encontrado) throw erro_('ID ' + id + ' não encontrado na Fila de Ligações.', 'DADOS');
     const campos = (req && typeof req.campos === 'object' && req.campos) || {};
 
@@ -449,11 +534,16 @@ function salvarEntrevista_(req, usuario) {
   }
 }
 
+/** Atualiza a linha do aluno na Fila: Status final, a tentativa do dia e "Entrevista registrada?".
+ *  Lê a linha uma vez só: cada leitura numa planilha grande pode esperar o recálculo dela. */
 function atualizarFila_(ss, aluno, campos) {
   const sh = aba_(ss, ABA_FILA);
-  const h = sh.getRange(1, 1, 1, sh.getLastColumn()).getDisplayValues()[0].map(function (x) { return String(x).trim(); });
+  const nCol = sh.getLastColumn();
+  const h = sh.getRange(1, 1, 1, nCol).getDisplayValues()[0].map(function (x) { return String(x).trim(); });
   const col = function (n) { return h.indexOf(n) + 1; };
   const r = aluno.linhaFila;
+  const atual = sh.getRange(r, 1, 1, nCol).getDisplayValues()[0];
+  const valor = function (n) { const c = col(n); return c ? String(atual[c - 1]).trim() : ''; };
 
   const recusa = campos['Consentimento'] === 'Não';
   const status = recusa ? 'Recusou' : 'Entrevista realizada';
@@ -463,16 +553,23 @@ function atualizarFila_(ss, aluno, campos) {
 
   const pares = [['Tentativa 1 (data)', 'Resultado 1'], ['Tentativa 2 (data)', 'Resultado 2'], ['Tentativa 3 (data)', 'Resultado 3']]
     .filter(function (p) { return col(p[0]) && col(p[1]); });
-  const jaRegistrada = pares.some(function (p) { return sh.getRange(r, col(p[1])).getDisplayValue() === resultado; });
+  const jaRegistrada = pares.some(function (p) { return valor(p[1]) === resultado; });
   if (!jaRegistrada) {
     const data = valorCelula_('Data da entrevista', campos['Data da entrevista']) || new Date();
     for (let i = 0; i < pares.length; i++) {
-      if (!sh.getRange(r, col(pares[i][0])).getDisplayValue()) {
-        sh.getRange(r, col(pares[i][0])).setValue(data);
-        sh.getRange(r, col(pares[i][1])).setValue(resultado);
+      if (!valor(pares[i][0])) {
+        const c1 = col(pares[i][0]), c2 = col(pares[i][1]);
+        if (c2 === c1 + 1) sh.getRange(r, c1, 1, 2).setValues([[data, resultado]]);
+        else { sh.getRange(r, c1).setValue(data); sh.getRange(r, c2).setValue(resultado); }
         break;
       }
     }
+  }
+  // Se a coluna "Entrevista registrada?" tiver valor fixo (sem fórmula), o servidor marca Sim; com fórmula, ela se atualiza sozinha.
+  const cReg = col('Entrevista registrada?');
+  if (cReg) {
+    const cel = sh.getRange(r, cReg);
+    if (!cel.getFormula()) cel.setValue('Sim');
   }
   return status;
 }
